@@ -216,17 +216,18 @@ function modVeDersAc(){
   let renkler=new Array("#e74c3c","#2980b9","#27ae60","#f39c12","#8e44ad","#16a085","#d35400","#2c3e50"),mRenk=new Array("#00b894","#0984e3","#e17055","#d63031");
   modalAc(`<h3>${prof.isim}</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
-      ${t.modlar.map((m,i)=>`<button class="btn ${d.zorIdx===i?'secili':''}" style="background:${mRenk.at(i)};padding:7px;font-size:12px" onclick="zorSec(${i})">${m}</button>`).join("")}
+      ${t.modlar.map((m,i)=>`<button type="button" class="btn ${d.zorIdx===i?'secili':''}" style="background:${mRenk.at(i)};padding:7px;font-size:12px" onclick="zorSec(${i})">${m}</button>`).join("")}
     </div>
     <div class="kat-grid">
-      ${kodlar.map((kod,i)=>`<div class="kat-kare ${d.dersKod===kod?'secili':''}" style="background:${renkler.at(i%8)};padding:10px 4px;font-size:12px" onclick="dersSec('${kod}')">${t.dersAd[kod]}</div>`).join("")}
+      ${kodlar.map((kod,i)=>`<div class="kat-kare ${d.dersKod===kod?'secili':''}" style="background:${renkler.at(i%8)};padding:10px 4px;font-size:12px" onclick="dersSec('${kod}')">${t.dersAd[kod]||kod}</div>`).join("")}
     </div>
     <div style="display:flex;gap:6px;margin-top:8px">
-      <button class="btn" style="background:#0984e3;flex:1" onclick="oyunBaslaMod('solo')">${t.tek}</button>
-      <button class="btn" style="background:#e17055;flex:1" onclick="canliVsLobiAc()">${t.vs}</button>
+      <button type="button" class="btn" style="background:#0984e3;flex:1" onclick="oyunBaslaMod('solo')">${t.tek}</button>
+      <button type="button" class="btn" style="background:#e17055;flex:1" onclick="canliVsLobiAc()">${t.vs}</button>
     </div>
-    <button class="btn" style="background:#636e72;width:100%;margin-top:6px;padding:8px" onclick="modalKapat()">${t.iptal}</button>`);
+    <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px;padding:8px" onclick="modalKapat()">${t.iptal}</button>`);
 }
+
 function zorSec(i){d.zorIdx=i;modVeDersAc();}
 function dersSec(kod){d.dersKod=kod;modVeDersAc();}
 async function skorKaydet(isim,skor){if(skor<=0)return;try{await fetch(FB+"/skorlar.json",{method:"POST",body:JSON.stringify({isim,skor})});}catch(e){}}
