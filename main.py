@@ -411,6 +411,8 @@ async def main(page: ft.Page):
     page.title = "Fast Math & Global Quiz"
     page.bgcolor = "#121225"
     page.padding = 0
+        page.show_dialog = page.open
+    page.pop_dialog = lambda: page.close(page.dialog) if page.dialog else None
 
     uno = ("#e74c3c", "#2980b9", "#27ae60", "#f39c12")
     sik_renk = ("#c0392b", "#1f618d", "#1e8449", "#d68910")
@@ -1112,4 +1114,4 @@ async def main(page: ft.Page):
 
     page.run_task(sayac)
 
-ft.run(main)
+ft.app(main)
