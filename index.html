@@ -219,14 +219,15 @@ function modVeDersAc(){
       ${t.modlar.map((m,i)=>`<button type="button" class="btn ${d.zorIdx===i?'secili':''}" style="background:${mRenk.at(i)};padding:7px;font-size:12px" onclick="zorSec(${i})">${m}</button>`).join("")}
     </div>
     <div class="kat-grid">
-      ${kodlar.map((kod,i)=>`<div class="kat-kare ${d.dersKod===kod?'secili':''}" style="background:${renkler.at(i%8)};padding:10px 4px;font-size:12px" onclick="dersSec('${kod}')">${t.dersAd[kod]||kod}</div>`).join("")}
+      ${kodlar.map((kod,i)=>`<div class="kat-kare ${d.dersKod===kod?'secili':''}" style="background:${renkler.at(i%8)};padding:10px 4px;font-size:12px" data-kod="${kod}" onclick="dersSec(this.dataset.kod)">${t.dersAd[kod]||kod}</div>`).join("")}
     </div>
     <div style="display:flex;gap:6px;margin-top:8px">
-      <button type="button" class="btn" style="background:#0984e3;flex:1" onclick="oyunBaslaMod('solo')">${t.tek}</button>
+      <button type="button" class="btn" style="background:#0984e3;flex:1" onclick="soloBasla()">${t.tek}</button>
       <button type="button" class="btn" style="background:#e17055;flex:1" onclick="canliVsLobiAc()">${t.vs}</button>
     </div>
     <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px;padding:8px" onclick="modalKapat()">${t.iptal}</button>`);
 }
+function soloBasla(){oyunBaslaMod("solo");}
 
 function zorSec(i){d.zorIdx=i;modVeDersAc();}
 function dersSec(kod){d.dersKod=kod;modVeDersAc();}
