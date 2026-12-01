@@ -11,7 +11,7 @@ def main(page: ft.Page):
     page.padding = 0
     page.add(
         WebView(
-            url="https://github.io",
+            url="https://YSrrKnGG1567.github.io/hizli-matematik/",
             expand=True,
         )
     )
