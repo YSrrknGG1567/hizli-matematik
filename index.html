@@ -24,8 +24,8 @@ html,body{margin:0;padding:0;width:100%;height:100%;background:#121225;color:#ff
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;justify-content:center;align-items:center;padding:12px;z-index:20;overflow-y:auto}
 .mbox{background:#1e1e3f;padding:16px;border-radius:14px;width:100%;max-width:335px;text-align:center;position:relative;z-index:22;max-height:90vh;overflow-y:auto}
 input{width:100%;padding:10px;border-radius:8px;border:2px solid #0984e3;background:#121225;color:#fff;font-size:15px;text-align:center;margin:6px 0}
-.kat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
-.kat-kare{border-radius:0;padding:14px 6px;font-size:13px;font-weight:bold;color:#fff;border:2px solid #fff;cursor:pointer;word-wrap:break-word}
+.kat-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.kat-kare{border-radius:0;padding:11px 4px;font-size:12px;font-weight:bold;color:#fff;border:2px solid #fff;cursor:pointer;word-wrap:break-word}
 .karne{background:#121225;padding:9px;border-radius:10px;margin-top:6px;font-size:12px;line-height:1.5}
 #konfetiCanvas{position:fixed;inset:0;pointer-events:none;z-index:99}
 .secili{outline:3px solid #ffd32a;transform:scale(1.03)}
@@ -40,22 +40,22 @@ input{width:100%;padding:10px;border-radius:8px;border:2px solid #0984e3;backgro
   <div class="box" style="color:#ffd32a;font-weight:bold" id="mRekor">EN YÜKSEK SKORUN: 0</div>
   <div id="profilBilgi" style="font-size:12px;color:#00cec9;margin-bottom:6px"></div>
   <h1 id="mBaslik" style="margin:12px 0 4px">HIZLI MATEMATİK</h1>
-  <div id="mAlt" style="color:#a2a8d3;font-size:13px;margin-bottom:14px">UNO Kartlı Ders & Canlı 1v1 Yarışı</div>
-  <button class="btn" id="btnOyna" style="background:#0984e3;width:240px;font-size:18px;padding:14px" onclick="oynaTikla()">OYNA</button><br><br>
-  <button class="btn" id="btnMagaza" style="background:#ffd32a;color:#121225;width:240px" onclick="magazaAc()">MAĞAZA</button><br><br>
-  <button class="btn" id="btnSkor" style="background:#6c5ce7;width:240px" onclick="skorAc()">SKOR TABLOSU</button><br><br>
-  <button class="btn" id="btnDil" style="background:#00b894;width:240px" onclick="dilAc()">🌍 DİLLER</button><br><br>
-  <button class="btn" id="profDegisBtn" style="background:#636e72;width:240px;font-size:12px;padding:8px;display:none" onclick="profilAc()">Profili Değiştir</button>
+  <div id="mAlt" style="color:#a2a8d3;font-size:13px;margin-bottom:14px">UNO Kartlı 15 Ders & Canlı 1v1 Yarışı</div>
+  <button type="button" class="btn" id="btnOyna" style="background:#0984e3;width:240px;font-size:18px;padding:14px" onclick="oynaTikla()">OYNA</button><br><br>
+  <button type="button" class="btn" id="btnMagaza" style="background:#ffd32a;color:#121225;width:240px" onclick="magazaAc()">MAĞAZA</button><br><br>
+  <button type="button" class="btn" id="btnSkor" style="background:#6c5ce7;width:240px" onclick="skorAc()">SKOR TABLOSU</button><br><br>
+  <button type="button" class="btn" id="btnDil" style="background:#00b894;width:240px" onclick="dilAc()">🌍 DİLLER</button><br><br>
+  <button type="button" class="btn" id="profDegisBtn" style="background:#636e72;width:240px;font-size:12px;padding:8px;display:none" onclick="profilAc()">Profili Değiştir</button>
 </div>
 
 <div class="wrap" id="oyun" style="display:none">
   <div id="vsBanner" style="display:none;background:#e17055;padding:5px;border-radius:8px;font-weight:bold;font-size:12px;margin-bottom:5px"></div>
   <div class="box" style="display:flex;justify-content:space-between;align-items:center;padding:7px">
-    <button class="btn" style="background:#ff4757;padding:5px 9px" onclick="geriAc()">←</button>
-    <button class="btn" id="pBtn" style="background:#636e72;padding:5px 9px" onclick="duraklat()">II</button>
+    <button type="button" class="btn" style="background:#ff4757;padding:5px 9px" onclick="geriAc()">←</button>
+    <button type="button" class="btn" id="pBtn" style="background:#636e72;padding:5px 9px" onclick="duraklat()">II</button>
     <span id="ustTxt" style="color:#ff6b81;font-size:11px;font-weight:bold">Can:3 P:0 S:1</span>
     <span id="altinTxt" style="color:#ffd32a;font-size:11px;font-weight:bold">Altın:50</span>
-    <button class="btn" id="magBtn" style="background:#ffd32a;color:#121225;padding:5px 9px;font-size:11px" onclick="magazaAc()">Mağaza</button>
+    <button type="button" class="btn" id="magBtn" style="background:#ffd32a;color:#121225;padding:5px 9px;font-size:11px" onclick="magazaAc()">Mağaza</button>
   </div>
   <div class="bar-bg"><div id="bar"></div></div>
   <div class="card-out"><div id="card">
@@ -64,21 +64,20 @@ input{width:100%;padding:10px;border-radius:8px;border:2px solid #0984e3;backgro
     <div style="width:100%;text-align:right;font-weight:bold;font-size:13px" id="k2">?</div>
   </div></div>
   <div style="display:flex;gap:5px;justify-content:center;margin:6px 0;flex-wrap:wrap">
-    <button class="btn" id="dBtn" style="background:#0984e3;padding:7px 8px;font-size:12px" onclick="joker('d')">Dondur (1)</button>
-    <button class="btn" id="sBtn" style="background:#6c5ce7;padding:7px 8px;font-size:12px" onclick="joker('s')">+10sn (0)</button>
-    <button class="btn" id="eBtn" style="background:#00b894;padding:7px 8px;font-size:12px" onclick="joker('e')">50/50 (1)</button>
-    <button class="btn" id="aBtn" style="background:#e17055;padding:7px 9px;font-size:12px" onclick="joker('a')">Atla (1)</button>
+    <button type="button" class="btn" id="dBtn" style="background:#0984e3;padding:7px 8px;font-size:12px" onclick="joker('d')">Dondur (1)</button>
+    <button type="button" class="btn" id="sBtn" style="background:#6c5ce7;padding:7px 8px;font-size:12px" onclick="joker('s')">+10sn (0)</button>
+    <button type="button" class="btn" id="eBtn" style="background:#00b894;padding:7px 8px;font-size:12px" onclick="joker('e')">50/50 (1)</button>
+    <button type="button" class="btn" id="aBtn" style="background:#e17055;padding:7px 9px;font-size:12px" onclick="joker('a')">Atla (1)</button>
   </div>
   <div id="msg" style="color:#00b894;font-size:12px;font-weight:bold;min-height:18px"></div>
   <div id="karneKutu" class="karne" style="display:none"></div>
   <div class="sik-grid" id="sikGrid"></div>
-  <button class="btn" id="tBtn" style="background:#ff4757;width:100%;display:none;margin-top:6px" onclick="baslat()">TEKRAR OYNA</button>
+  <button type="button" class="btn" id="tBtn" style="background:#ff4757;width:100%;display:none;margin-top:6px" onclick="baslat()">TEKRAR OYNA</button>
 </div>
 
 <div class="modal" id="modal"><div class="mbox" id="mContent"></div></div>
 
 <script>
-  window.onerror=function(m,u,l){alert("HATA (Satır "+l+"): "+m);};
 const FB="https://"+"hizli-matematik-10492-default-rtdb"+".europe-west1.firebasedatabase.app";
 const uno=new Array("#e74c3c","#2980b9","#27ae60","#f39c12");
 const sikRenk=new Array("#c0392b","#1f618d","#1e8449","#d68910");
@@ -86,48 +85,159 @@ let prof={isim:"",kadIdx:1,sinIdx:1,kayitli:false,dil:"tr"};
 try{let k=JSON.parse(localStorage.getItem("hm_prof"));if(k&&k.kayitli)prof=Object.assign(prof,k);}catch(e){}
 
 const T={
-  tr:{ad:"Türkçe",baslik:"HIZLI MATEMATİK",alt:"UNO Kartlı Ders & Canlı 1v1 Yarışı",oyna:"OYNA",magaza:"MAĞAZA",skor:"SKOR TABLOSU",diller:"DİLLER",rekor:"EN YÜKSEK SKORUN",profDegis:"Profili Değiştir",profBas:"Oyuncu Profili",adYer:"Adın (Max 20)",kaydet:"KAYDET",iptal:"İptal",kapat:"Kapat",tamam:"Tamam",tekrar:"TEKRAR OYNA",can:"Can",altin:"Altın",dondur:"Dondur",atla:"Atla",durak:"DURAKLATILDI",bitti:"OYUN BİTTİ",puan:"PUAN",dogru:"Doğru",yanlis:"Yanlış",bos:"Boş",seviye:"Seviye",kazandin:"KAZANDIN!",kaybettin:"KAYBETTİN BİR DAHAKİ SEFERE",berabere:"BERABERE!",sureDoldu:"SÜRE DOLDU!",dogrusu:"Doğrusu",harika:"Doğru!",tek:"Tek Kişilik",vs:"Canlı 1v1 VS",odaKur:"Oda Kur",odaKatil:"Odaya Katıl",odaKodu:"Oda Kodu",kodGir:"4 Haneli Kod Gir",tiklaHazir:"TIKLA HAZIR",hazir:"HAZIR",rakipHazir:"Rakip Hazır!",vsBaslat:"VS'Yİ BAŞLAT",rakipBekleniyor:"Rakip bekleniyor...",kaydetSor:"Skor kaydedilsin mi?",kaydetBtn:"Skoru Kaydet",kaydetmeBtn:"Kaydetme",yetersiz:"Yetersiz altın!",kad:new Array("İlkokul","Ortaokul","Lise","Üniversite"),sinif:". Sınıf",modlar:new Array("Kolay","Orta","Zor","Çok Zor"),dersAd:{mat:"Matematik",tur:"Türkçe",edb:"Edebiyat",fen:"Fen Bilimleri",sos:"Sosyal Bilgiler",ink:"İnkılap Tarihi",tar:"Tarih",cog:"Coğrafya",ing:"İngilizce",din:"Din Kültürü",fel:"Felsefe"},magItem:new Array("Zaman Dondur (5s)","50/50 Şık Eleme","Ekstra Süre (+10s)","Kalıcı +1 Can","Soru Atla (1x)","3 Soru 2X Puan"),soruEk:"işleminin sonucu kaçtır?",xBul:"ise x kaçtır?"},
-  en:{ad:"English",baslik:"FAST MATH",alt:"UNO Card Subject & Live 1v1 Race",oyna:"PLAY",magaza:"SHOP",skor:"LEADERBOARD",diller:"LANGUAGES",rekor:"HIGH SCORE",profDegis:"Change Profile",profBas:"Player Profile",adYer:"Name (Max 20)",kaydet:"SAVE",iptal:"Cancel",kapat:"Close",tamam:"OK",tekrar:"PLAY AGAIN",can:"HP",altin:"Gold",dondur:"Freeze",atla:"Skip",durak:"PAUSED",bitti:"GAME OVER",puan:"PTS",dogru:"Correct",yanlis:"Wrong",bos:"Empty",seviye:"Level",kazandin:"YOU WON!",kaybettin:"YOU LOST BETTER LUCK NEXT TIME",berabere:"DRAW!",sureDoldu:"TIME IS UP!",dogrusu:"Correct answer",harika:"Correct!",tek:"Single Player",vs:"Live 1v1 VS",odaKur:"Create Room",odaKatil:"Join Room",odaKodu:"Room Code",kodGir:"Enter 4-Digit Code",tiklaHazir:"CLICK READY",hazir:"READY",rakipHazir:"Opponent Ready!",vsBaslat:"START VS",rakipBekleniyor:"Waiting for opponent...",kaydetSor:"Save your score?",kaydetBtn:"Save Score",kaydetmeBtn:"Don't Save",yetersiz:"Not enough gold!",kad:new Array("Primary","Middle School","High School","University"),sinif:" Grade",modlar:new Array("Easy","Medium","Hard","Extreme"),dersAd:{mat:"Mathematics",tur:"Language Arts",edb:"Literature",fen:"Science",sos:"Social Studies",ink:"History of Reform",tar:"History",cog:"Geography",ing:"English",din:"Religious Culture",fel:"Philosophy"},magItem:new Array("Freeze Time (5s)","50/50 Eliminate","Extra Time (+10s)","Permanent +1 HP","Skip Question (1x)","2X Score (3 Qs)"),soruEk:"what is the result?",xBul:"find x:"},
-  ru:{ad:"Русский",baslik:"БЫСТРАЯ МАТЕМАТИКА",alt:"UNO Карты и Живая Дуэль 1на1",oyna:"ИГРАТЬ",magaza:"МАГАЗИН",skor:"РЕЙТИНГ",diller:"ЯЗЫКИ",rekor:"РЕКОРД",profDegis:"Изменить профиль",profBas:"Профиль игрока",adYer:"Имя (Макс 20)",kaydet:"СОХРАНИТЬ",iptal:"Отмена",kapat:"Закрыть",tamam:"ОК",tekrar:"ЗАНОВО",can:"Жизни",altin:"Золото",dondur:"Заморозка",atla:"Пропуск",durak:"ПАУЗА",bitti:"ИГРА ОКОНЧЕНА",puan:"ОЧКОВ",dogru:"Верно",yanlis:"Неверно",bos:"Пропущено",seviye:"Уровень",kazandin:"ПОБЕДА!",kaybettin:"ВЫ ПРОИГРАЛИ",berabere:"НИЧЬЯ!",sureDoldu:"ВРЕМЯ ВЫШЛО!",dogrusu:"Правильный ответ",harika:"Верно!",tek:"Одиночная",vs:"Живая Дуэль 1на1",odaKur:"Создать комнату",odaKatil:"Войти в комнату",odaKodu:"Код комнаты",kodGir:"Введите 4-значный код",tiklaHazir:"НАЖМИ ГОТОВ",hazir:"ГОТОВ",rakipHazir:"Соперник готов!",vsBaslat:"НАЧАТЬ ДУЭЛЬ",rakipBekleniyor:"Ожидание соперника...",kaydetSor:"Сохранить счет?",kaydetBtn:"Сохранить",kaydetmeBtn:"Не сохранять",yetersiz:"Недостаточно золота!",kad:new Array("Начальная","Средняя школа","Старшая школа","Университет"),sinif:" класс",modlar:new Array("Легко","Средне","Сложно","Эксперт"),dersAd:{mat:"Математика",tur:"Родной язык",edb:"Литература",fen:"Наука",sos:"Обществознание",ink:"История реформ",tar:"История",cog:"География",ing:"Английский язык",din:"Культура религий",fel:"Философия"},magItem:new Array("Заморозка (5с)","50/50 Убрать 2","Время (+10с)","+1 Жизнь навсегда","Пропустить (1x)","2X Очки (3 вопр.)"),soruEk:"чему равно?",xBul:"найдите x:"}
+  tr:{ad:"Türkçe",baslik:"HIZLI MATEMATİK",alt:"UNO Kartlı 15 Ders & Canlı 1v1 Yarışı",oyna:"OYNA",magaza:"MAĞAZA",skor:"SKOR TABLOSU",diller:"DİLLER",rekor:"EN YÜKSEK SKORUN",profDegis:"Profili Değiştir",profBas:"Oyuncu Profili",adYer:"Adın (Max 20)",kaydet:"KAYDET",iptal:"İptal",kapat:"Kapat",tamam:"Tamam",tekrar:"TEKRAR OYNA",can:"Can",altin:"Altın",dondur:"Dondur",atla:"Atla",durak:"DURAKLATILDI",bitti:"OYUN BİTTİ",puan:"PUAN",dogru:"Doğru",yanlis:"Yanlış",bos:"Boş",seviye:"Seviye",kazandin:"KAZANDIN!",kaybettin:"KAYBETTİN BİR DAHAKİ SEFERE",berabere:"BERABERE!",sureDoldu:"SÜRE DOLDU!",dogrusu:"Doğrusu",harika:"Doğru!",tek:"Tek Kişilik",vs:"Canlı 1v1 VS",odaKur:"Oda Kur",odaKatil:"Odaya Katıl",odaKodu:"Oda Kodu",kodGir:"4 Haneli Kod Gir",tiklaHazir:"TIKLA HAZIR",hazir:"HAZIR",rakipHazir:"Rakip Hazır!",vsBaslat:"VS'Yİ BAŞLAT",rakipBekleniyor:"Rakip bekleniyor...",kaydetSor:"Skor kaydedilsin mi?",kaydetBtn:"Skoru Kaydet",kaydetmeBtn:"Kaydetme",yetersiz:"Yetersiz altın!",kad:new Array("İlkokul","Ortaokul","Lise","Üniversite"),sinif:". Sınıf",modlar:new Array("Kolay","Orta","Zor","Çok Zor"),dersAd:{mat:"Matematik",tur:"Türkçe",edb:"Edebiyat",hay:"Hayat Bilgisi",sos:"Sosyal Bilgiler",ink:"İnkılap Tarihi",tar:"Tarih",cog:"Coğrafya",fen:"Fen Bilimleri",fiz:"Fizik",kim:"Kimya",biy:"Biyoloji",ing:"İngilizce",din:"Din Kültürü",fel:"Felsefe"},magItem:new Array("Zaman Dondur (5s)","50/50 Şık Eleme","Ekstra Süre (+10s)","Kalıcı +1 Can","Soru Atla (1x)","3 Soru 2X Puan"),soruEk:"işleminin sonucu kaçtır?",xBul:"ise x kaçtır?",baskentSoru:"ülkesinin başkenti neresidir?",yilSoru:"olayı hangi yılda gerçekleşmiştir?",sembolSoru:"elementinin kimyasal sembolü nedir?",zitSoru:"kelimesinin zıt anlamlısı nedir?",ingSoru:"İngilizce kelimesinin anlamı nedir?",yazarSoru:"eserinin yazarı kimdir?",filozofSoru:"sözü hangi filozofa aittir?"},
+  en:{ad:"English",baslik:"FAST MATH",alt:"UNO Card 15 Subjects & Live 1v1 Race",oyna:"PLAY",magaza:"SHOP",skor:"LEADERBOARD",diller:"LANGUAGES",rekor:"HIGH SCORE",profDegis:"Change Profile",profBas:"Player Profile",adYer:"Name (Max 20)",kaydet:"SAVE",iptal:"Cancel",kapat:"Close",tamam:"OK",tekrar:"PLAY AGAIN",can:"HP",altin:"Gold",dondur:"Freeze",atla:"Skip",durak:"PAUSED",bitti:"GAME OVER",puan:"PTS",dogru:"Correct",yanlis:"Wrong",bos:"Empty",seviye:"Level",kazandin:"YOU WON!",kaybettin:"YOU LOST BETTER LUCK NEXT TIME",berabere:"DRAW!",sureDoldu:"TIME IS UP!",dogrusu:"Correct answer",harika:"Correct!",tek:"Single Player",vs:"Live 1v1 VS",odaKur:"Create Room",odaKatil:"Join Room",odaKodu:"Room Code",kodGir:"Enter 4-Digit Code",tiklaHazir:"CLICK READY",hazir:"READY",rakipHazir:"Opponent Ready!",vsBaslat:"START VS",rakipBekleniyor:"Waiting for opponent...",kaydetSor:"Save your score?",kaydetBtn:"Save Score",kaydetmeBtn:"Don't Save",yetersiz:"Not enough gold!",kad:new Array("Primary","Middle School","High School","University"),sinif:" Grade",modlar:new Array("Easy","Medium","Hard","Extreme"),dersAd:{mat:"Mathematics",tur:"Language Arts",edb:"Literature",hay:"Life Sciences",sos:"Social Studies",ink:"History of Reform",tar:"History",cog:"Geography",fen:"General Science",fiz:"Physics",kim:"Chemistry",biy:"Biology",ing:"English",din:"Religious Culture",fel:"Philosophy"},magItem:new Array("Freeze Time (5s)","50/50 Eliminate","Extra Time (+10s)","Permanent +1 HP","Skip Question (1x)","2X Score (3 Qs)"),soruEk:"what is the result?",xBul:"find x:",baskentSoru:"What is the capital of",yilSoru:"In which year did this happen:",sembolSoru:"What is the chemical symbol for",zitSoru:"What is the opposite of",ingSoru:"What is the meaning of",yazarSoru:"Who is the author of",filozofSoru:"Which philosopher said"},
+  ru:{ad:"Русский",baslik:"БЫСТРАЯ МАТЕМАТИКА",alt:"UNO 15 Предметов и Живая Дуэль 1на1",oyna:"ИГРАТЬ",magaza:"МАГАЗИН",skor:"РЕЙТИНГ",diller:"ЯЗЫКИ",rekor:"РЕКОРД",profDegis:"Изменить профиль",profBas:"Профиль игрока",adYer:"Имя (Макс 20)",kaydet:"СОХРАНИТЬ",iptal:"Отмена",kapat:"Закрыть",tamam:"ОК",tekrar:"ЗАНОВО",can:"Жизни",altin:"Золото",dondur:"Заморозка",atla:"Пропуск",durak:"ПАУЗА",bitti:"ИГРА ОКОНЧЕНА",puan:"ОЧКОВ",dogru:"Верно",yanlis:"Неверно",bos:"Пропущено",seviye:"Уровень",kazandin:"ПОБЕДА!",kaybettin:"ВЫ ПРОИГРАЛИ",berabere:"НИЧЬЯ!",sureDoldu:"ВРЕМЯ ВЫШЛО!",dogrusu:"Правильный ответ",harika:"Верно!",tek:"Одиночная",vs:"Живая Дуэль 1на1",odaKur:"Создать комнату",odaKatil:"Войти в комнату",odaKodu:"Код комнаты",kodGir:"Введите 4-значный код",tiklaHazir:"НАЖМИ ГОТОВ",hazir:"ГОТОВ",rakipHazir:"Соперник готов!",vsBaslat:"НАЧАТЬ ДУЭЛЬ",rakipBekleniyor:"Ожидание соперника...",kaydetSor:"Сохранить счет?",kaydetBtn:"Сохранить",kaydetmeBtn:"Не сохранять",yetersiz:"Недостаточно золота!",kad:new Array("Начальная","Средняя школа","Старшая школа","Университет"),sinif:" класс",modlar:new Array("Легко","Средне","Сложно","Эксперт"),dersAd:{mat:"Математика",tur:"Родной язык",edb:"Литература",hay:"Окружающий мир",sos:"Обществознание",ink:"История реформ",tar:"История",cog:"География",fen:"Естествознание",fiz:"Физика",kim:"Химия",biy:"Биология",ing:"Английский язык",din:"Культура религий",fel:"Философия"},magItem:new Array("Заморозка (5с)","50/50 Убрать 2","Время (+10с)","+1 Жизнь навсегда","Пропустить (1x)","2X Очки (3 вопр.)"),soruEk:"чему равно?",xBul:"найдите x:",baskentSoru:"Столица страны",yilSoru:"В каком году произошло:",sembolSoru:"Химический символ элемента",zitSoru:"Антоним слова",ingSoru:"Перевод слова",yazarSoru:"Кто автор произведения",filozofSoru:"Какому философу принадлежит фраза"}
 };
 Object.assign(T,{
-  ko:{ad:"한국어",baslik:"빠른 수학",alt:"UNO 카드 교과 & 실시간 1대1 대전",oyna:"게임 시작",magaza:"상점",skor:"순위표",diller:"언어",rekor:"최고 점수",profDegis:"프로필 변경",profBas:"플레이어 프로필",adYer:"이름 (최대 20자)",kaydet:"저장",iptal:"취소",kapat:"닫기",tamam:"확인",tekrar:"다시 하기",can:"생명",altin:"골드",dondur:"얼리기",atla:"건너뛰기",durak:"일시정지",bitti:"게임 종료",puan:"점",dogru:"정답",yanlis:"오답",bos:"패스",seviye:"레벨",kazandin:"승리했습니다!",kaybettin:"패배했습니다 다음 기회에",berabere:"무승부!",sureDoldu:"시간 초과!",dogrusu:"정답",harika:"정답!",tek:"싱글 플레이",vs:"실시간 1대1 대전",odaKur:"방 만들기",odaKatil:"방 참가하기",odaKodu:"방 코드",kodGir:"4자리 코드 입력",tiklaHazir:"준비 클릭",hazir:"준비 완료",rakipHazir:"상대방 준비 완료!",vsBaslat:"대전 시작",rakipBekleniyor:"상대방을 기다리는 중...",kaydetSor:"점수를 저장할까요?",kaydetBtn:"점수 저장",kaydetmeBtn:"저장 안 함",yetersiz:"골드가 부족합니다!",kad:new Array("초등학교","중학교","고등학교","대학교"),sinif:"학년",modlar:new Array("쉬움","보통","어려움","매우 어려움"),dersAd:{mat:"수학",tur:"국어",edb:"문학",fen:"과학",sos:"사회",ink:"근현대사",tar:"역사",cog:"지리",ing:"영어",din:"종교 문화",fel:"철학"},magItem:new Array("시간 정지 (5초)","50/50 보기 제거","시간 추가 (+10초)","영구 생명 +1","문제 건너뛰기","3문제 2배 점수"),soruEk:"계산 결과는?",xBul:"x의 값은?"},
-  ja:{ad:"日本語",baslik:"高速数学",alt:"UNOカード教科＆リアルタイム1対1対戦",oyna:"プレイ",magaza:"ショップ",skor:"ランキング",diller:"言語",rekor:"ハイスコア",profDegis:"プロフィール変更",profBas:"プレイヤー設定",adYer:"名前 (最大20文字)",kaydet:"保存",iptal:"キャンセル",kapat:"閉じる",tamam:"OK",tekrar:"もう一度",can:"ライフ",altin:"ゴールド",dondur:"フリーズ",atla:"スキップ",durak:"一時停止",bitti:"ゲームオーバー",puan:"点",dogru:"正解",yanlis:"不正解",bos:"スキップ",seviye:"レベル",kazandin:"勝利！",kaybettin:"敗北！次は頑張ろう",berabere:"引き分け！",sureDoldu:"時間切れ！",dogrusu:"正解",harika:"正解！",tek:"シングル",vs:"リアルタイム1対1対戦",odaKur:"ルーム作成",odaKatil:"ルーム参加",odaKodu:"ルーム番号",kodGir:"4桁の番号を入力",tiklaHazir:"準備完了を押す",hazir:"準備完了",rakipHazir:"対戦相手の準備完了！",vsBaslat:"対戦開始",rakipBekleniyor:"対戦相手を待っています...",kaydetSor:"スコアを保存しますか？",kaydetBtn:"保存する",kaydetmeBtn:"保存しない",yetersiz:"ゴールド不足！",kad:new Array("小学校","中学校","高校","大学"),sinif:"年生",modlar:new Array("簡単","普通","難しい","激ムズ"),dersAd:{mat:"数学",tur:"国語",edb:"文学",fen:"理科",sos:"社会",ink:"近代史",tar:"歴史",cog:"地理",ing:"英語",din:"宗教文化",fel:"哲学"},magItem:new Array("時間停止 (5秒)","50/50 二択化","時間延長 (+10秒)","ライフ +1","スキップ (1回)","3問スコア2倍"),soruEk:"計算結果は？",xBul:"xの値は？"},
-  zh:{ad:"中文",baslik:"快速数学",alt:"UNO卡牌学科与实时1v1对战",oyna:"开始游戏",magaza:"商店",skor:"排行榜",diller:"语言",rekor:"最高分",profDegis:"修改资料",profBas:"玩家资料",adYer:"名字 (最多20字)",kaydet:"保存",iptal:"取消",kapat:"关闭",tamam:"确定",tekrar:"再玩一次",can:"生命",altin:"金币",dondur:"冻结",atla:"跳过",durak:"已暂停",bitti:"游戏结束",puan:"分",dogru:"正确",yanlis:"错误",bos:"跳过",seviye:"等级",kazandin:"你赢了！",kaybettin:"你输了 下次加油",berabere:"平局！",sureDoldu:"时间到！",dogrusu:"正确答案",harika:"正确！",tek:"单人模式",vs:"实时1v1对战",odaKur:"创建房间",odaKatil:"加入房间",odaKodu:"房间号",kodGir:"输入4位房间号",tiklaHazir:"点击准备",hazir:"已准备",rakipHazir:"对手已准备！",vsBaslat:"开始对战",rakipBekleniyor:"等待对手加入...",kaydetSor:"是否保存分数？",kaydetBtn:"保存分数",kaydetmeBtn:"不保存",yetersiz:"金币不足！",kad:new Array("小学","初中","高中","大学"),sinif:"年级",modlar:new Array("简单","中等","困难","地狱"),dersAd:{mat:"数学",tur:"语文",edb:"文学",fen:"科学",sos:"社会",ink:"近现代史",tar:"历史",cog:"地理",ing:"英语",din:"宗教文化",fel:"哲学"},magItem:new Array("冻结时间 (5秒)","50/50 排除两项","加时 (+10秒)","永久生命 +1","跳过题目 (1次)","3题双倍积分"),soruEk:"结果是多少？",xBul:"求x的值："},
-  de:{ad:"Deutsch",baslik:"SCHNELLMATHE",alt:"UNO-Karten Quiz & Live 1vs1 Duell",oyna:"SPIELEN",magaza:"SHOP",skor:"RANGLISTE",diller:"SPRACHEN",rekor:"BESTLEISTUNG",profDegis:"Profil ändern",profBas:"Spielerprofil",adYer:"Name (Max 20)",kaydet:"SPEICHERN",iptal:"Abbrechen",kapat:"Schließen",tamam:"OK",tekrar:"NOCHMAL",can:"Leben",altin:"Gold",dondur:"Einfrieren",atla:"Überspr.",durak:"PAUSIERT",bitti:"SPIEL VORBEI",puan:"PKT",dogru:"Richtig",yanlis:"Falsch",bos:"Leer",seviye:"Stufe",kazandin:"GEWONNEN!",kaybettin:"VERLOREN VIEL GLÜCK NÄCHSTES MAL",berabere:"UNENTSCHIEDEN!",sureDoldu:"ZEIT ABGELAUFEN!",dogrusu:"Richtige Antwort",harika:"Richtig!",tek:"Einzelspieler",vs:"Live 1vs1 Duell",odaKur:"Raum erstellen",odaKatil:"Raum beitreten",odaKodu:"Raumcode",kodGir:"4-stelligen Code eingeben",tiklaHazir:"BEREIT KLICKEN",hazir:"BEREIT",rakipHazir:"Gegner ist bereit!",vsBaslat:"DUELL STARTEN",rakipBekleniyor:"Warte auf Gegner...",kaydetSor:"Punkte speichern?",kaydetBtn:"Speichern",kaydetmeBtn:"Nicht speichern",yetersiz:"Nicht genug Gold!",kad:new Array("Grundschule","Mittelstufe","Gymnasium","Universität"),sinif:". Klasse",modlar:new Array("Leicht","Mittel","Schwer","Extrem"),dersAd:{mat:"Mathematik",tur:"Sprache",edb:"Literatur",fen:"Wissenschaft",sos:"Sozialkunde",ink:"Reformgeschichte",tar:"Geschichte",cog:"Geografie",ing:"Englisch",din:"Religionskultur",fel:"Philosophie"},magItem:new Array("Zeit einfrieren (5s)","50/50 Joker","Extra Zeit (+10s)","Dauerhaft +1 Leben","Frage überspringen","3 Fragen 2X Punkte"),soruEk:"was ist das Ergebnis?",xBul:"berechne x:"},
-  fr:{ad:"Français",baslik:"MATHS RAPIDES",alt:"Quiz UNO & Duel 1v1 en Direct",oyna:"JOUER",magaza:"BOUTIQUE",skor:"CLASSEMENT",diller:"LANGUES",rekor:"MEILLEUR SCORE",profDegis:"Changer profil",profBas:"Profil Joueur",adYer:"Nom (Max 20)",kaydet:"ENREGISTRER",iptal:"Annuler",kapat:"Fermer",tamam:"OK",tekrar:"REJOUER",can:"Vie",altin:"Or",dondur:"Geler",atla:"Passer",durak:"PAUSE",bitti:"FIN DE PARTIE",puan:"PTS",dogru:"Juste",yanlis:"Faux",bos:"Passé",seviye:"Niveau",kazandin:"GAGNÉ !",kaybettin:"PERDU À LA PROCHAINE FOIS",berabere:"ÉGALITÉ !",sureDoldu:"TEMPS ÉCOULÉ !",dogrusu:"Bonne réponse",harika:"Bravo !",tek:"Solo",vs:"Duel 1v1 en Direct",odaKur:"Créer un salon",odaKatil:"Rejoindre un salon",odaKodu:"Code du salon",kodGir:"Entrez le code à 4 chiffres",tiklaHazir:"CLIQUER PRÊT",hazir:"PRÊT",rakipHazir:"Adversaire prêt !",vsBaslat:"LANCER LE DUEL",rakipBekleniyor:"En attente d'un adversaire...",kaydetSor:"Sauvegarder le score ?",kaydetBtn:"Sauvegarder",kaydetmeBtn:"Ne pas sauver",yetersiz:"Or insuffisant !",kad:new Array("Primaire","Collège","Lycée","Université"),sinif:"e Année",modlar:new Array("Facile","Moyen","Difficile","Extrême"),dersAd:{mat:"Mathématiques",tur:"Langue",edb:"Littérature",fen:"Sciences",sos:"Études Sociales",ink:"Histoire des Réformes",tar:"Histoire",cog:"Géographie",ing:"Anglais",din:"Culture Religieuse",fel:"Philosophie"},magItem:new Array("Geler le temps (5s)","50/50 Éliminer 2","Temps (+10s)","+1 Vie permanente","Passer (1x)","Score 2X (3 Qs)"),soruEk:"quel est le résultat ?",xBul:"trouve x :"},
-  it:{ad:"Italiano",baslik:"MATEMATICA VELOCE",alt:"Quiz Carte UNO & Sfida 1v1 Live",oyna:"GIOCA",magaza:"NEGOZIO",skor:"CLASSIFICA",diller:"LINGUE",rekor:"RECORD",profDegis:"Cambia Profilo",profBas:"Profilo Giocatore",adYer:"Nome (Max 20)",kaydet:"SALVA",iptal:"Annulla",kapat:"Chiudi",tamam:"OK",tekrar:"RIGIOCA",can:"Vite",altin:"Oro",dondur:"Congela",atla:"Salta",durak:"IN PAUSA",bitti:"GAME OVER",puan:"PTI",dogru:"Esatte",yanlis:"Errate",bos:"Saltate",seviye:"Livello",kazandin:"HAI VINTO!",kaybettin:"HAI PERSO RITENTA",berabere:"PAREGGIO!",sureDoldu:"TEMPO SCADUTO!",dogrusu:"Risposta esatta",harika:"Esatto!",tek:"Giocatore Singolo",vs:"Sfida 1v1 Live",odaKur:"Crea Stanza",odaKatil:"Unisciti alla Stanza",odaKodu:"Codice Stanza",kodGir:"Inserisci codice a 4 cifre",tiklaHazir:"CLICCA PRONTO",hazir:"PRONTO",rakipHazir:"Avversario Pronto!",vsBaslat:"AVVIA SFIDA",rakipBekleniyor:"In attesa dell'avversario...",kaydetSor:"Salvare il punteggio?",kaydetBtn:"Salva",kaydetmeBtn:"Non salvare",yetersiz:"Oro insufficiente!",kad:new Array("Elementari","Medie","Superiori","Università"),sinif:"° Anno",modlar:new Array("Facile","Medio","Difficile","Estremo"),dersAd:{mat:"Matematica",tur:"Lingua",edb:"Letteratura",fen:"Scienze",sos:"Studi Sociali",ink:"Storia delle Riforme",tar:"Storia",cog:"Geografia",ing:"Inglese",din:"Cultura Religiosa",fel:"Filosofia"},magItem:new Array("Congela Tempo (5s)","50/50 Elimina 2","Tempo Extra (+10s)","+1 Vita permanente","Salta Domanda (1x)","Punti 2X (3 Dom.)"),soruEk:"qual è il risultato?",xBul:"trova x:"},
-  es:{ad:"Español",baslik:"MATE RÁPIDA",alt:"Quiz Cartas UNO y Duelo 1v1 en Vivo",oyna:"JUGAR",magaza:"TIENDA",skor:"CLASIFICACIÓN",diller:"IDIOMAS",rekor:"RÉCORD",profDegis:"Cambiar Perfil",profBas:"Perfil de Jugador",adYer:"Nombre (Máx 20)",kaydet:"GUARDAR",iptal:"Cancelar",kapat:"Cerrar",tamam:"OK",tekrar:"JUGAR DE NUEVO",can:"Vida",altin:"Oro",dondur:"Congelar",atla:"Saltar",durak:"PAUSADO",bitti:"FIN DEL JUEGO",puan:"PTS",dogru:"Correctas",yanlis:"Incorrectas",bos:"Saltadas",seviye:"Nivel",kazandin:"¡GANASTE!",kaybettin:"PERDISTE SUERTE LA PRÓXIMA",berabere:"¡EMPATE!",sureDoldu:"¡TIEMPO AGOTADO!",dogrusu:"Respuesta correcta",harika:"¡Correcto!",tek:"Un Jugador",vs:"Duelo 1v1 en Vivo",odaKur:"Crear Sala",odaKatil:"Unirse a Sala",odaKodu:"Código de Sala",kodGir:"Ingresa código de 4 dígitos",tiklaHazir:"CLIC LISTO",hazir:"LISTO",rakipHazir:"¡Rival Listo!",vsBaslat:"INICIAR DUELO",rakipBekleniyor:"Esperando al rival...",kaydetSor:"¿Guardar puntuación?",kaydetBtn:"Guardar",kaydetmeBtn:"No guardar",yetersiz:"¡Oro insuficiente!",kad:new Array("Primaria","Secundaria","Bachillerato","Universidad"),sinif:"° Grado",modlar:new Array("Fácil","Medio","Difícil","Extremo"),dersAd:{mat:"Matemáticas",tur:"Lengua",edb:"Literatura",fen:"Ciencias",sos:"Estudios Sociales",ink:"Historia de Reformas",tar:"Historia",cog:"Geografía",ing:"Inglés",din:"Cultura Religiosa",fel:"Filosofía"},magItem:new Array("Congelar Tiempo (5s)","50/50 Eliminar 2","Tiempo Extra (+10s)","+1 Vida permanente","Saltar Pregunta (1x)","Puntos 2X (3 Preg.)"),soruEk:"¿cuál es el resultado?",xBul:"halla x:"}
+  ko:{ad:"한국어",baslik:"빠른 수학",alt:"UNO 15과목 & 실시간 1대1 대전",oyna:"게임 시작",magaza:"상점",skor:"순위표",diller:"언어",rekor:"최고 점수",profDegis:"프로필 변경",profBas:"플레이어 프로필",adYer:"이름 (최대 20자)",kaydet:"저장",iptal:"취소",kapat:"닫기",tamam:"확인",tekrar:"다시 하기",can:"생명",altin:"골드",dondur:"얼리기",atla:"건너뛰기",durak:"일시정지",bitti:"게임 종료",puan:"점",dogru:"정답",yanlis:"오답",bos:"패스",seviye:"레벨",kazandin:"승리했습니다!",kaybettin:"패배했습니다 다음 기회에",berabere:"무승부!",sureDoldu:"시간 초과!",dogrusu:"정답",harika:"정답!",tek:"싱글 플레이",vs:"실시간 1대1 대전",odaKur:"방 만들기",odaKatil:"방 참가하기",odaKodu:"방 코드",kodGir:"4자리 코드 입력",tiklaHazir:"준비 클릭",hazir:"준비 완료",rakipHazir:"상대방 준비 완료!",vsBaslat:"대전 시작",rakipBekleniyor:"상대방을 기다리는 중...",kaydetSor:"점수를 저장할까요?",kaydetBtn:"점수 저장",kaydetmeBtn:"저장 안 함",yetersiz:"골드가 부족합니다!",kad:new Array("초등학교","중학교","고등학교","대학교"),sinif:"학년",modlar:new Array("쉬움","보통","어려움","매우 어려움"),dersAd:{mat:"수학",tur:"국어",edb:"문학",hay:"바른생활",sos:"사회",ink:"근현대사",tar:"역사",cog:"지리",fen:"과학",fiz:"물리",kim:"화학",biy:"생물",ing:"영어",din:"종교 문화",fel:"철학"},magItem:new Array("시간 정지 (5초)","50/50 보기 제거","시간 추가 (+10초)","영구 생명 +1","문제 건너뛰기","3문제 2배 점수"),soruEk:"계산 결과는?",xBul:"x의 값은?",baskentSoru:"수도는 어디인가요:",yilSoru:"몇 년에 일어났나요:",sembolSoru:"원소 기호는 무엇인가요:",zitSoru:"반대말은 무엇인가요:",ingSoru:"영어 단어의 뜻은:",yazarSoru:"작가는 누구인가요:",filozofSoru:"이 말을 한 철학자는:"},
+  ja:{ad:"日本語",baslik:"高速数学",alt:"UNO 15教科＆リアルタイム1対1対戦",oyna:"プレイ",magaza:"ショップ",skor:"ランキング",diller:"言語",rekor:"ハイスコア",profDegis:"プロフィール変更",profBas:"プレイヤー設定",adYer:"名前 (最大20文字)",kaydet:"保存",iptal:"キャンセル",kapat:"閉じる",tamam:"OK",tekrar:"もう一度",can:"ライフ",altin:"ゴールド",dondur:"フリーズ",atla:"スキップ",durak:"一時停止",bitti:"ゲームオーバー",puan:"点",dogru:"正解",yanlis:"不正解",bos:"スキップ",seviye:"レベル",kazandin:"勝利！",kaybettin:"敗北！次は頑張ろう",berabere:"引き分け！",sureDoldu:"時間切れ！",dogrusu:"正解",harika:"正解！",tek:"シングル",vs:"リアルタイム1対1対戦",odaKur:"ルーム作成",odaKatil:"ルーム参加",odaKodu:"ルーム番号",kodGir:"4桁の番号を入力",tiklaHazir:"準備完了を押す",hazir:"準備完了",rakipHazir:"対戦相手の準備完了！",vsBaslat:"対戦開始",rakipBekleniyor:"対戦相手を待っています...",kaydetSor:"スコアを保存しますか？",kaydetBtn:"保存する",kaydetmeBtn:"保存しない",yetersiz:"ゴールド不足！",kad:new Array("小学校","中学校","高校","大学"),sinif:"年生",modlar:new Array("簡単","普通","難しい","激ムズ"),dersAd:{mat:"数学",tur:"国語",edb:"文学",hay:"生活科",sos:"社会",ink:"近代史",tar:"歴史",cog:"地理",fen:"理科",fiz:"物理",kim:"化学",biy:"生物",ing:"英語",din:"宗教文化",fel:"哲学"},magItem:new Array("時間停止 (5秒)","50/50 二択化","時間延長 (+10秒)","ライフ +1","スキップ (1回)","3問スコア2倍"),soruEk:"計算結果は？",xBul:"xの値は？",baskentSoru:"の首都はどこですか？",yilSoru:"は何年に起きましたか？",sembolSoru:"の元素記号は何ですか？",zitSoru:"の反対語は何ですか？",ingSoru:"の意味は何ですか？",yazarSoru:"の作者は誰ですか？",filozofSoru:"と言った哲学者は？"},
+  zh:{ad:"中文",baslik:"快速数学",alt:"UNO 15门学科与实时1v1对战",oyna:"开始游戏",magaza:"商店",skor:"排行榜",diller:"语言",rekor:"最高分",profDegis:"修改资料",profBas:"玩家资料",adYer:"名字 (最多20字)",kaydet:"保存",iptal:"取消",kapat:"关闭",tamam:"确定",tekrar:"再玩一次",can:"生命",altin:"金币",dondur:"冻结",atla:"跳过",durak:"已暂停",bitti:"游戏结束",puan:"分",dogru:"正确",yanlis:"错误",bos:"跳过",seviye:"等级",kazandin:"你赢了！",kaybettin:"你输了 下次加油",berabere:"平局！",sureDoldu:"时间到！",dogrusu:"正确答案",harika:"正确！",tek:"单人模式",vs:"实时1v1对战",odaKur:"创建房间",odaKatil:"加入房间",odaKodu:"房间号",kodGir:"输入4位房间号",tiklaHazir:"点击准备",hazir:"已准备",rakipHazir:"对手已准备！",vsBaslat:"开始对战",rakipBekleniyor:"等待对手加入...",kaydetSor:"是否保存分数？",kaydetBtn:"保存分数",kaydetmeBtn:"不保存",yetersiz:"金币不足！",kad:new Array("小学","初中","高中","大学"),sinif:"年级",modlar:new Array("简单","中等","困难","地狱"),dersAd:{mat:"数学",tur:"语文",edb:"文学",hay:"生活课",sos:"社会",ink:"近现代史",tar:"历史",cog:"地理",fen:"科学",fiz:"物理",kim:"化学",biy:"生物",ing:"英语",din:"宗教文化",fel:"哲学"},magItem:new Array("冻结时间 (5秒)","50/50 排除两项","加时 (+10秒)","永久生命 +1","跳过题目 (1次)","3题双倍积分"),soruEk:"结果是多少？",xBul:"求x的值：",baskentSoru:"的首都是哪里？",yilSoru:"发生于哪一年？",sembolSoru:"的化学符号是什么？",zitSoru:"的反义词是什么？",ingSoru:"的意思是什么？",yazarSoru:"的作者是谁？",filozofSoru:"是哪位哲学家说的？"},
+  de:{ad:"Deutsch",baslik:"SCHNELLMATHE",alt:"UNO 15 Fächer & Live 1vs1 Duell",oyna:"SPIELEN",magaza:"SHOP",skor:"RANGLISTE",diller:"SPRACHEN",rekor:"BESTLEISTUNG",profDegis:"Profil ändern",profBas:"Spielerprofil",adYer:"Name (Max 20)",kaydet:"SPEICHERN",iptal:"Abbrechen",kapat:"Schließen",tamam:"OK",tekrar:"NOCHMAL",can:"Leben",altin:"Gold",dondur:"Einfrieren",atla:"Überspr.",durak:"PAUSIERT",bitti:"SPIEL VORBEI",puan:"PKT",dogru:"Richtig",yanlis:"Falsch",bos:"Leer",seviye:"Stufe",kazandin:"GEWONNEN!",kaybettin:"VERLOREN VIEL GLÜCK NÄCHSTES MAL",berabere:"UNENTSCHIEDEN!",sureDoldu:"ZEIT ABGELAUFEN!",dogrusu:"Richtige Antwort",harika:"Richtig!",tek:"Einzelspieler",vs:"Live 1vs1 Duell",odaKur:"Raum erstellen",odaKatil:"Raum beitreten",odaKodu:"Raumcode",kodGir:"4-stelligen Code eingeben",tiklaHazir:"BEREIT KLICKEN",hazir:"BEREIT",rakipHazir:"Gegner ist bereit!",vsBaslat:"DUELL STARTEN",rakipBekleniyor:"Warte auf Gegner...",kaydetSor:"Punkte speichern?",kaydetBtn:"Speichern",kaydetmeBtn:"Nicht speichern",yetersiz:"Nicht genug Gold!",kad:new Array("Grundschule","Mittelstufe","Gymnasium","Universität"),sinif:". Klasse",modlar:new Array("Leicht","Mittel","Schwer","Extrem"),dersAd:{mat:"Mathematik",tur:"Sprache",edb:"Literatur",hay:"Sachkunde",sos:"Sozialkunde",ink:"Reformgeschichte",tar:"Geschichte",cog:"Geografie",fen:"Wissenschaft",fiz:"Physik",kim:"Chemie",biy:"Biologie",ing:"Englisch",din:"Religionskultur",fel:"Philosophie"},magItem:new Array("Zeit einfrieren (5s)","50/50 Joker","Extra Zeit (+10s)","Dauerhaft +1 Leben","Frage überspringen","3 Fragen 2X Punkte"),soruEk:"was ist das Ergebnis?",xBul:"berechne x:",baskentSoru:"Hauptstadt von",yilSoru:"In welchem Jahr geschah:",sembolSoru:"Chemisches Symbol für",zitSoru:"Gegenteil von",ingSoru:"Bedeutung von",yazarSoru:"Autor von",filozofSoru:"Welcher Philosoph sagte"},
+  fr:{ad:"Français",baslik:"MATHS RAPIDES",alt:"UNO 15 Matières & Duel 1v1 en Direct",oyna:"JOUER",magaza:"BOUTIQUE",skor:"CLASSEMENT",diller:"LANGUES",rekor:"MEILLEUR SCORE",profDegis:"Changer profil",profBas:"Profil Joueur",adYer:"Nom (Max 20)",kaydet:"ENREGISTRER",iptal:"Annuler",kapat:"Fermer",tamam:"OK",tekrar:"REJOUER",can:"Vie",altin:"Or",dondur:"Geler",atla:"Passer",durak:"PAUSE",bitti:"FIN DE PARTIE",puan:"PTS",dogru:"Juste",yanlis:"Faux",bos:"Passé",seviye:"Niveau",kazandin:"GAGNÉ !",kaybettin:"PERDU À LA PROCHAINE FOIS",berabere:"ÉGALITÉ !",sureDoldu:"TEMPS ÉCOULÉ !",dogrusu:"Bonne réponse",harika:"Bravo !",tek:"Solo",vs:"Duel 1v1 en Direct",odaKur:"Créer un salon",odaKatil:"Rejoindre un salon",odaKodu:"Code du salon",kodGir:"Entrez le code à 4 chiffres",tiklaHazir:"CLIQUER PRÊT",hazir:"PRÊT",rakipHazir:"Adversaire prêt !",vsBaslat:"LANCER LE DUEL",rakipBekleniyor:"En attente d'un adversaire...",kaydetSor:"Sauvegarder le score ?",kaydetBtn:"Sauvegarder",kaydetmeBtn:"Ne pas sauver",yetersiz:"Or insuffisant !",kad:new Array("Primaire","Collège","Lycée","Université"),sinif:"e Année",modlar:new Array("Facile","Moyen","Difficile","Extrême"),dersAd:{mat:"Mathématiques",tur:"Langue",edb:"Littérature",hay:"Découverte",sos:"Études Sociales",ink:"Histoire des Réformes",tar:"Histoire",cog:"Géographie",fen:"Sciences",fiz:"Physique",kim:"Chimie",biy:"Biologie",ing:"Anglais",din:"Culture Religieuse",fel:"Philosophie"},magItem:new Array("Geler le temps (5s)","50/50 Éliminer 2","Temps (+10s)","+1 Vie permanente","Passer (1x)","Score 2X (3 Qs)"),soruEk:"quel est le résultat ?",xBul:"trouve x :",baskentSoru:"Capitale de",yilSoru:"En quelle année :",sembolSoru:"Symbole chimique de",zitSoru:"Contraire de",ingSoru:"Sens de",yazarSoru:"Auteur de",filozofSoru:"Quel philosophe a dit"},
+  it:{ad:"Italiano",baslik:"MATEMATICA VELOCE",alt:"UNO 15 Materie & Sfida 1v1 Live",oyna:"GIOCA",magaza:"NEGOZIO",skor:"CLASSIFICA",diller:"LINGUE",rekor:"RECORD",profDegis:"Cambia Profilo",profBas:"Profilo Giocatore",adYer:"Nome (Max 20)",kaydet:"SALVA",iptal:"Annulla",kapat:"Chiudi",tamam:"OK",tekrar:"RIGIOCA",can:"Vite",altin:"Oro",dondur:"Congela",atla:"Salta",durak:"IN PAUSA",bitti:"GAME OVER",puan:"PTI",dogru:"Esatte",yanlis:"Errate",bos:"Saltate",seviye:"Livello",kazandin:"HAI VINTO!",kaybettin:"HAI PERSO RITENTA",berabere:"PAREGGIO!",sureDoldu:"TEMPO SCADUTO!",dogrusu:"Risposta esatta",harika:"Esatto!",tek:"Giocatore Singolo",vs:"Sfida 1v1 Live",odaKur:"Crea Stanza",odaKatil:"Unisciti alla Stanza",odaKodu:"Codice Stanza",kodGir:"Inserisci codice a 4 cifre",tiklaHazir:"CLICCA PRONTO",hazir:"PRONTO",rakipHazir:"Avversario Pronto!",vsBaslat:"AVVIA SFIDA",rakipBekleniyor:"In attesa dell'avversario...",kaydetSor:"Salvare il punteggio?",kaydetBtn:"Salva",kaydetmeBtn:"Non salvare",yetersiz:"Oro insufficiente!",kad:new Array("Elementari","Medie","Superiori","Università"),sinif:"° Anno",modlar:new Array("Facile","Medio","Difficile","Estremo"),dersAd:{mat:"Matematica",tur:"Lingua",edb:"Letteratura",hay:"Educazione Civica",sos:"Studi Sociali",ink:"Storia delle Riforme",tar:"Storia",cog:"Geografia",fen:"Scienze",fiz:"Fisica",kim:"Chimica",biy:"Biologia",ing:"Inglese",din:"Cultura Religiosa",fel:"Filosofia"},magItem:new Array("Congela Tempo (5s)","50/50 Elimina 2","Tempo Extra (+10s)","+1 Vita permanente","Salta Domanda (1x)","Punti 2X (3 Dom.)"),soruEk:"qual è il risultato?",xBul:"trova x:",baskentSoru:"Capitale di",yilSoru:"In che anno avvenne:",sembolSoru:"Simbolo chimico di",zitSoru:"Contrario di",ingSoru:"Significato di",yazarSoru:"Autore di",filozofSoru:"Quale filosofo disse"},
+  es:{ad:"Español",baslik:"MATE RÁPIDA",alt:"UNO 15 Materias y Duelo 1v1 en Vivo",oyna:"JUGAR",magaza:"TIENDA",skor:"CLASIFICACIÓN",diller:"IDIOMAS",rekor:"RÉCORD",profDegis:"Cambiar Perfil",profBas:"Perfil de Jugador",adYer:"Nombre (Máx 20)",kaydet:"GUARDAR",iptal:"Cancelar",kapat:"Cerrar",tamam:"OK",tekrar:"JUGAR DE NUEVO",can:"Vida",altin:"Oro",dondur:"Congelar",atla:"Saltar",durak:"PAUSADO",bitti:"FIN DEL JUEGO",puan:"PTS",dogru:"Correctas",yanlis:"Incorrectas",bos:"Saltadas",seviye:"Nivel",kazandin:"¡GANASTE!",kaybettin:"PERDISTE SUERTE LA PRÓXIMA",berabere:"¡EMPATE!",sureDoldu:"¡TIEMPO AGOTADO!",dogrusu:"Respuesta correcta",harika:"¡Correcto!",tek:"Un Jugador",vs:"Duelo 1v1 en Vivo",odaKur:"Crear Sala",odaKatil:"Unirse a Sala",odaKodu:"Código de Sala",kodGir:"Ingresa código de 4 dígitos",tiklaHazir:"CLIC LISTO",hazir:"LISTO",rakipHazir:"¡Rival Listo!",vsBaslat:"INICIAR DUELO",rakipBekleniyor:"Esperando al rival...",kaydetSor:"¿Guardar puntuación?",kaydetBtn:"Guardar",kaydetmeBtn:"No guardar",yetersiz:"¡Oro insuficiente!",kad:new Array("Primaria","Secundaria","Bachillerato","Universidad"),sinif:"° Grado",modlar:new Array("Fácil","Medio","Difícil","Extremo"),dersAd:{mat:"Matemáticas",tur:"Lengua",edb:"Literatura",hay:"Conocimiento del Medio",sos:"Estudios Sociales",ink:"Historia de Reformas",tar:"Historia",cog:"Geografía",fen:"Ciencias",fiz:"Física",kim:"Química",biy:"Biología",ing:"Inglés",din:"Cultura Religiosa",fel:"Filosofía"},magItem:new Array("Congelar Tiempo (5s)","50/50 Eliminar 2","Tiempo Extra (+10s)","+1 Vida permanente","Saltar Pregunta (1x)","Puntos 2X (3 Preg.)"),soruEk:"¿cuál es el resultado?",xBul:"halla x:",baskentSoru:"Capital de",yilSoru:"¿En qué año ocurrió:",sembolSoru:"Símbolo químico de",zitSoru:"Contrario de",ingSoru:"Significado de",yazarSoru:"Autor de",filozofSoru:"¿Qué filósofo dijo"}
 });
-const SORULAR={
-  sos:[
-    {tr:new Array("Yön bulmak için hangi alet kullanılır?","Pusula","Termometre","Barometre","Kronometre"),en:new Array("Which tool is used to find directions?","Compass","Thermometer","Barometer","Stopwatch"),ru:new Array("Какой прибор показывает стороны света?","Компас","Термометр","Барометр","Секундомер"),ko:new Array("방향을 찾을 때 사용하는 도구는?","나침반","온도계","기압계","초시계"),ja:new Array("方角を知るために使う道具は？","羅針盤","温度計","気圧計","時計"),zh:new Array("用来辨别方向的工具是什么？","指南针","温度计","气压计","秒表"),de:new Array("Welches Werkzeug zeigt die Himmelsrichtung?","Kompass","Thermometer","Barometer","Stoppuhr"),fr:new Array("Quel outil indique la direction ?","Boussole","Thermomètre","Baromètre","Chronomètre"),it:new Array("Quale strumento indica la direzione?","Bussola","Termometro","Barometro","Cronometro"),es:new Array("¿Qué instrumento indica la dirección?","Brújula","Termómetro","Barómetro","Cronómetro")},
-    {tr:new Array("Dünya üzerinde kaç kıta vardır?","7","5","6","8"),en:new Array("How many continents are there on Earth?","7","5","6","8"),ru:new Array("Сколько континентов на Земле?","7","5","6","8"),ko:new Array("지구에는 몇 개의 대륙이 있나요?","7","5","6","8"),ja:new Array("地球にはいくつの大陸がありますか？","7","5","6","8"),zh:new Array("地球上有多少个大洲？","7","5","6","8"),de:new Array("Wie viele Kontinente gibt es auf der Erde?","7","5","6","8"),fr:new Array("Combien y a-t-il de continents sur Terre ?","7","5","6","8"),it:new Array("Quanti continenti ci sono sulla Terra?","7","5","6","8"),es:new Array("¿Cuántos continentes hay en la Tierra?","7","5","6","8")}
-  ],
-  ink:[
-    {tr:new Array("Türkiye Cumhuriyeti hangi yıl ilan edildi?","1923","1919","1920","1922"),en:new Array("In what year was the Republic of Türkiye proclaimed?","1923","1919","1920","1922"),ru:new Array("В каком году была провозглашена Турецкая Республика?","1923","1919","1920","1922"),ko:new Array("튀르키예 공화국은 몇 년에 선포되었나요?","1923","1919","1920","1922"),ja:new Array("トルコ共和国は何年に宣言されましたか？","1923","1919","1920","1922"),zh:new Array("土耳其共和国于哪一年成立？","1923","1919","1920","1922"),de:new Array("In welchem Jahr wurde die Republik Türkei ausgerufen?","1923","1919","1920","1922"),fr:new Array("En quelle année la République de Turquie fut-elle proclamée ?","1923","1919","1920","1922"),it:new Array("In che anno fu proclamata la Repubblica di Turchia?","1923","1919","1920","1922"),es:new Array("¿En qué año se proclamó la República de Turquía?","1923","1919","1920","1922")},
-    {tr:new Array("TBMM hangi tarihte açılmıştır?","23 Nisan 1920","19 Mayıs 1919","29 Ekim 1923","30 Ağustos 1922"),en:new Array("When was the Grand National Assembly (TBMM) opened?","23 April 1920","19 May 1919","29 October 1923","30 August 1922"),ru:new Array("Когда открылось Великое национальное собрание (ВНСТ)?","23 апреля 1920","19 мая 1919","29 октября 1923","30 августа 1922"),ko:new Array("튀르키예 대국민의회(TBMM)는 언제 개원했나요?","1920년 4월 23일","1919년 5월 19일","1923년 10월 29일","1922년 8월 30일"),ja:new Array("トルコ大国民議会はいつ開かれましたか？","1920年4月23日","1919年5月19日","1923年10月29日","1922年8月30日"),zh:new Array("土耳其大国民议会于何时开幕？","1920年4月23日","1919年5月19日","1923年10月29日","1922年8月30日"),de:new Array("Wann wurde die Große Nationalversammlung eröffnet?","23. April 1920","19. Mai 1919","29. Oktober 1923","30. August 1922"),fr:new Array("Quand la Grande Assemblée nationale fut-elle ouverte ?","23 avril 1920","19 mai 1919","29 octobre 1923","30 août 1922"),it:new Array("Quando fu aperta la Grande Assemblea Nazionale?","23 aprile 1920","19 maggio 1919","29 ottobre 1923","30 agosto 1922"),es:new Array("¿Cuándo se inauguró la Gran Asamblea Nacional?","23 de abril de 1920","19 de mayo de 1919","29 de octubre de 1923","30 de agosto de 1922")}
+const BANK={
+  cog:[
+    ["Türkiye","Ankara"],["Japonya","Tokyo"],["Güney Kore","Seul"],["Rusya","Moskova"],["Fransa","Paris"],["Almanya","Berlin"],["İtalya","Roma"],["İspanya","Madrid"],["Çin","Pekin"],["İngiltere","Londra"],
+    ["Mısır","Kahire"],["Brezilya","Brasilia"],["Arjantin","Buenos Aires"],["Kanada","Ottawa"],["ABD","Washington"],["Avustralya","Canberra"],["Hindistan","Yeni Delhi"],["Azerbaycan","Bakü"],["Kazakistan","Astana"],["Özbekistan","Taşkent"],
+    ["Yunanistan","Atina"],["Bulgaristan","Sofya"],["Romanya","Bükreş"],["Polonya","Varşova"],["Ukrayna","Kiev"],["İsveç","Stockholm"],["Norveç","Oslo"],["Finlandiya","Helsinki"],["Danimarka","Kopenhag"],["Hollanda","Amsterdam"],
+    ["Belçika","Brüksel"],["İsviçre","Bern"],["Avusturya","Viyana"],["Portekiz","Lizbon"],["İrlanda","Dublin"],["Meksika","Meksiko"],["Şili","Santiago"],["Peru","Lima"],["Kolombiya","Bogota"],["Küba","Havana"],
+    ["Fas","Rabat"],["Cezayir","Cezayir"],["Tunus","Tunus"],["Nijerya","Abuja"],["Kenya","Nairobi"],["Güney Afrika","Pretorya"],["İran","Tahran"],["Irak","Bağdat"],["Suudi Arabistan","Riyad"],["Katar","Doha"],
+    ["BAE","Abu Dabi"],["Pakistan","İslamabad"],["Endonezya","Cakarta"],["Malezya","Kuala Lumpur"],["Tayland","Bangkok"],["Vietnam","Hanoi"],["Filipinler","Manila"],["Yeni Zelanda","Wellington"]
   ],
   tar:[
-    {tr:new Array("İstanbul kaç yılında fethedildi?","1453","1071","1299","1923"),en:new Array("In what year was Istanbul conquered?","1453","1071","1299","1923"),ru:new Array("В каком году был завоеван Стамбул?","1453","1071","1299","1923"),ko:new Array("이스탄불은 몇 년에 정복되었나요?","1453","1071","1299","1923"),ja:new Array("イスタンブールは何年に征服されましたか？","1453","1071","1299","1923"),zh:new Array("伊斯坦布尔于哪一年被攻克？","1453","1071","1299","1923"),de:new Array("In welchem Jahr wurde Istanbul erobert?","1453","1071","1299","1923"),fr:new Array("En quelle année Istanbul fut-elle conquise ?","1453","1071","1299","1923"),it:new Array("In che anno fu conquistata Istanbul?","1453","1071","1299","1923"),es:new Array("¿En qué año fue conquistada Estambul?","1453","1071","1299","1923")},
-    {tr:new Array("Yazıyı tarihte ilk icat eden uygarlık hangisidir?","Sümerler","Hititler","Mısırlılar","Lidyalılar"),en:new Array("Which civilization first invented writing?","Sumerians","Hittites","Egyptians","Lydians"),ru:new Array("Какая цивилизация первой изобрела письменность?","Шумеры","Хетты","Египтяне","Лидийцы"),ko:new Array("역사상 최초로 문자를 발명한 문명은?","수메르 문명","히타이트","이집트","리디아"),ja:new Array("歴史上最初に文字を発明した文明は？","シュメール文明","ヒッタイト","エジプト","リディア"),zh:new Array("历史上最早发明文字的文明是？","苏美尔文明","赫梯文明","古埃及","吕底亚"),de:new Array("Welche Zivilisation erfand zuerst die Schrift?","Sumerer","Hethiter","Ägypter","Lyder"),fr:new Array("Quelle civilisation a inventé l'écriture en premier ?","Sumériens","Hittites","Égyptiens","Lydiens"),it:new Array("Quale civiltà inventò per prima la scrittura?","Sumeri","Ittiti","Egizi","Lidi"),es:new Array("¿Qué civilización inventó primero la escritura?","Sumerios","Hititas","Egipcios","Lidios")}
+    ["İstanbul'un Fethi","1453"],["Malazgirt Zaferi","1071"],["Osmanlı Devleti'nin Kuruluşu","1299"],["Amerika'nın Keşfi","1492"],["Fransız İhtilali","1789"],["Kavimler Göçü","375"],["Mohaç Meydan Muharebesi","1526"],["Preveze Deniz Zaferi","1538"],["Karlofça Antlaşması","1699"],["Tanzimat Fermanı","1839"],
+    ["Islahat Fermanı","1856"],["I. Meşrutiyet'in İlanı","1876"],["II. Meşrutiyet'in İlanı","1908"],["Trablusgarp Savaşı","1911"],["I. Balkan Savaşı","1912"],["I. Dünya Savaşı Başlangıcı","1914"],["Çanakkale Zaferi","1915"],["I. Dünya Savaşı Bitişi","1918"],["II. Dünya Savaşı Başlangıcı","1939"],["II. Dünya Savaşı Bitişi","1945"],
+    ["Ay'a İlk Ayak Basılması","1969"],["Berlin Duvarı'nın Yıkılışı","1989"],["Kadeş Antlaşması (M.Ö.)","1280"],["Yazının İcadı (M.Ö.)","3200"],["Paranın İcadı (M.Ö.)","700"],["Matbaanın Avrupa'da Kullanımı","1450"],["Sanayi Devrimi Başlangıcı","1760"],["Viyana Kuşatması (I.)","1529"],["Viyana Kuşatması (II.)","1683"],["Mısır Seferi (Ridaniye)","1517"],
+    ["Çaldıran Savaşı","1514"],["Ankara Savaşı","1402"],["Niğbolu Zaferi","1396"],["Kosova Savaşı (I.)","1389"],["Bursa'nın Fethi","1326"],["Edirne'nin Fethi","1361"],["Belgrad'ın Fethi","1521"],["Rodos'un Fethi","1522"],["Kıbrıs'ın Fethi","1571"],["Girit'in Fethi","1669"],
+    ["Pasarofça Antlaşması","1718"],["Küçük Kaynarca Antlaşması","1774"],["Yaş Antlaşması","1792"],["Bükreş Antlaşması","1812"],["Edirne Antlaşması","1829"],["Paris Antlaşması","1856"],["Berlin Antlaşması","1878"],["Uşi Antlaşması","1912"],["Mondros Ateşkesi","1918"],["Magna Carta","1215"]
   ],
-  cog:[
-    {tr:new Array("Dünyanın en uzun nehri hangisidir?","Nil Nehri","Amazon","Fırat","Tuna"),en:new Array("What is the longest river in the world?","Nile River","Amazon","Euphrates","Danube"),ru:new Array("Какая самая длинная река в мире?","Нил","Амазонка","Евфрат","Дунай"),ko:new Array("세계에서 가장 긴 강은 무엇인가요?","나일강","아마존강","유프라테스강","다뉴브강"),ja:new Array("世界で最も長い川は何ですか？","ナイル川","アマゾン川","ユーフラテス川","ドナウ川"),zh:new Array("世界上最长的河流是什么？","尼罗河","亚马逊河","幼发拉底河","多瑙河"),de:new Array("Welcher ist der längste Fluss der Welt?","Nil","Amazonas","Euphrat","Donau"),fr:new Array("Quel est le plus long fleuve du monde ?","Le Nil","Amazone","Euphrate","Danube"),it:new Array("Qual è il fiume più lungo del mondo?","Nilo","Rio delle Amazzoni","Eufrate","Danubio"),es:new Array("¿Cuál es el río más largo del mundo?","Río Nilo","Amazonas","Éufrates","Danubio")},
-    {tr:new Array("Dünyanın en yüksek dağı hangisidir?","Everest","Ağrı Dağı","K2","Alpler"),en:new Array("What is the highest mountain on Earth?","Mount Everest","Mount Ararat","K2","Alps"),ru:new Array("Какая самая высокая гора на Земле?","Эверест","Арарат","Чогори","Альпы"),ko:new Array("지구에서 가장 높은 산은 무엇인가요?","에베레스트산","아라라트산","K2","알프스산"),ja:new Array("地球で最も高い山は何ですか？","エベレスト","アララト山","K2","アルプス"),zh:new Array("地球上最高的山峰是什么？","珠穆朗玛峰","亚拉腊山","乔戈里峰","阿尔卑斯山"),de:new Array("Welcher ist der höchste Berg der Erde?","Mount Everest","Ararat","K2","Alpen"),fr:new Array("Quelle est la plus haute montagne du monde ?","Mont Everest","Mont Ararat","K2","Alpes"),it:new Array("Qual è la montagna più alta della Terra?","Monte Everest","Ararat","K2","Alpi"),es:new Array("¿Cuál es la montaña más alta de la Tierra?","Monte Everest","Ararat","K2","Alpes")}
+  ink:[
+    ["Atatürk'ün Samsun'a Çıkışı","19 Mayıs 1919"],["Havza Genelgesi","28 Mayıs 1919"],["Amasya Genelgesi","22 Haziran 1919"],["Erzurum Kongresi","23 Temmuz 1919"],["Sivas Kongresi","4 Eylül 1919"],["Amasya Görüşmeleri","20 Ekim 1919"],["Temsil Heyeti'nin Ankara'ya Gelişi","27 Aralık 1919"],["Son Osmanlı Mebusan Meclisi","12 Ocak 1920"],["İstanbul'un Resmen İşgali","16 Mart 1920"],["TBMM'nin Açılışı","23 Nisan 1920"],
+    ["Sevr Antlaşması","10 Ağustos 1920"],["Gümrü Antlaşması","3 Aralık 1920"],["I. İnönü Zaferi","10 Ocak 1921"],["Teşkilat-ı Esasiye (1921 Anayasası)","20 Ocak 1921"],["Londra Konferansı","21 Şubat 1921"],["İstiklal Marşı'nın Kabulü","12 Mart 1921"],["Moskova Antlaşması","16 Mart 1921"],["II. İnönü Zaferi","1 Nisan 1921"],["Kütahya-Eskişehir Savaşları","Temmuz 1921"],["Başkomutanlık Yasası","5 Ağustos 1921"],
+    ["Tekalif-i Milliye Emirleri","7 Ağustos 1921"],["Sakarya Meydan Muharebesi","13 Eylül 1921"],["Kars Antlaşması","13 Ekim 1921"],["Ankara Antlaşması (Fransa)","20 Ekim 1921"],["Büyük Taarruz Başlangıcı","26 Ağustos 1922"],["Başkomutanlık Meydan Muharebesi","30 Ağustos 1922"],["İzmir'in Kurtuluşu","9 Eylül 1922"],["Mudanya Ateşkes Antlaşması","11 Ekim 1922"],["Saltanatın Kaldırılması","1 Kasım 1922"],["Lozan Barış Antlaşması","24 Temmuz 1923"],
+    ["Ankara'nın Başkent Olması","13 Ekim 1923"],["Cumhuriyetin İlanı","29 Ekim 1923"],["Halifeliğin Kaldırılması","3 Mart 1924"],["Tevhid-i Tedrisat Kanunu","3 Mart 1924"],["1924 Anayasası'nın Kabulü","20 Nisan 1924"],["Şapka Kanunu","25 Kasım 1925"],["Tekke ve Zaviyelerin Kapatılması","30 Kasım 1925"],["Miladi Takvimin Kabulü","26 Aralık 1925"],["Türk Medeni Kanunu","17 Şubat 1926"],["Kabotaj Kanunu","1 Temmuz 1926"],
+    ["Harf İnkılabı","1 Kasım 1928"],["Millet Mektepleri'nin Açılması","1929"],["Türk Tarih Kurumu'nun Kuruluşu","1931"],["Türk Dil Kurumu'nun Kuruluşu","1932"],["Ölçü ve Tartı Birimlerinin Değişmesi","1931"],["Soyadı Kanunu","21 Haziran 1934"],["Atatürk Soyadının Verilmesi","24 Kasım 1934"],["Kadınlara Milletvekili Seçme Hakkı","5 Aralık 1934"],["Montrö Boğazlar Sözleşmesi","20 Temmuz 1936"],["Hatay'ın Anavatana Katılması","1939"]
   ],
-  tur:[{tr:new Array("'Hızlı' kelimesinin zıt anlamlısı nedir?","Yavaş","Çabuk","Seri","Atik"),en:new Array("What is the opposite of 'Fast'?","Slow","Quick","Rapid","Swift"),ru:new Array("Антоним слова 'Быстрый'?","Медленный","Скорый","Шустрый","Резвый"),ko:new Array("'빠르다'의 반대말은 무엇인가요?","느리다","재빠르다","신속하다","민첩하다"),ja:new Array("「速い」の反対語は何ですか？","遅い","素早い","迅速","機敏"),zh:new Array("“快”的反义词是什么？","慢","迅速","敏捷","飞快"),de:new Array("Was ist das Gegenteil von 'Schnell'?","Langsam","Rasch","Flink","Hurtig"),fr:new Array("Quel est le contraire de 'Rapide' ?","Lent","Vite","Agile","Prompt"),it:new Array("Qual è il contrario di 'Veloce'?","Lento","Rapido","Svelto","Lesto"),es:new Array("¿Cuál es el antónimo de 'Rápido'?","Lento","Veloz","Ágil","Pronto")}],
-  edb:[{tr:new Array("'Suç ve Ceza' romanının yazarı kimdir?","Dostoyevski","Tolstoy","Çehov","Gogol"),en:new Array("Who wrote 'Crime and Punishment'?","Dostoevsky","Tolstoy","Chekhov","Gogol"),ru:new Array("Кто написал роман 'Преступление и наказание'?","Достоевский","Толстой","Чехов","Гоголь"),ko:new Array("소설 '죄와 벌'의 작가는 누구인가요?","도스토옙스키","톨스토이","체호프","고골"),ja:new Array("小説『罪と罰』の作者は誰ですか？","ドストエフスキー","トルストイ","チェーホフ","ゴーゴリ"),zh:new Array("小说《罪与罚》的作者是谁？","陀思妥耶夫斯基","托尔斯泰","契诃夫","果戈理"),de:new Array("Wer schrieb 'Schuld und Sühne'?","Dostojewski","Tolstoi","Tschechow","Gogol"),fr:new Array("Qui a écrit 'Crime et Châtiment' ?","Dostoïevski","Tolstoï","Tchekhov","Gogol"),it:new Array("Chi ha scritto 'Delitto e castigo'?","Dostoevskij","Tolstoj","Čechov","Gogol"),es:new Array("¿Quién escribió 'Crimen y castigo'?","Dostoievski","Tolstói","Chéjov","Gógol")}],
-  fen:[{tr:new Array("Suyun kimyasal formülü nedir?","H2O","CO2","NaCl","O2"),en:new Array("What is the chemical formula of water?","H2O","CO2","NaCl","O2"),ru:new Array("Какова химическая формула воды?","H2O","CO2","NaCl","O2"),ko:new Array("물의 화학식은 무엇인가요?","H2O","CO2","NaCl","O2"),ja:new Array("水の化学式は何ですか？","H2O","CO2","NaCl","O2"),zh:new Array("水的化学式是什么？","H2O","CO2","NaCl","O2"),de:new Array("Was ist die chemische Formel von Wasser?","H2O","CO2","NaCl","O2"),fr:new Array("Quelle est la formule chimique de l'eau ?","H2O","CO2","NaCl","O2"),it:new Array("Qual è la formula chimica dell'acqua?","H2O","CO2","NaCl","O2"),es:new Array("¿Cuál es la fórmula química del agua?","H2O","CO2","NaCl","O2")}],
-  ing:[{tr:new Array("İngilizce 'Apple' kelimesinin anlamı nedir?","Elma","Armut","Muz","Portakal"),en:new Array("Which word is a fruit?","Apple","Chair","Table","Book"),ru:new Array("Перевод английского слова 'Apple'?","Яблоко","Груша","Банан","Апельсин"),ko:new Array("영어 단어 'Apple'의 뜻은 무엇인가요?","사과","배","바나나","오렌지"),ja:new Array("英単語「Apple」の意味は何ですか？","りんご","梨","バナナ","オレンジ"),zh:new Array("英文单词“Apple”的意思是什么？","苹果","梨","香蕉","橙子"),de:new Array("Was bedeutet 'Apple'?","Apfel","Birne","Banane","Orange"),fr:new Array("Que signifie 'Apple' ?","Pomme","Poire","Banane","Orange"),it:new Array("Cosa significa 'Apple'?","Mela","Pera","Banana","Arancia"),es:new Array("¿Qué significa 'Apple'?","Manzana","Pera","Plátano","Naranja")}],
-  din:[{tr:new Array("İslam dininin kutsal kitabı hangisidir?","Kur'an-ı Kerim","Tevrat","Zebur","İncil"),en:new Array("What is the holy book of Islam?","The Holy Quran","Torah","Psalms","Bible"),ru:new Array("Как называется священная книга ислама?","Священный Коран","Тора","Псалтирь","Библия"),ko:new Array("이슬람교의 경전은 무엇인가요?","쿠란","토라","시편","성경"),ja:new Array("イスラム教の聖典は何ですか？","クルアーン","トーラー","詩篇","聖書"),zh:new Array("伊斯兰教的经典是什么？","古兰经","妥拉","诗篇","圣经"),de:new Array("Wie heißt das heilige Buch des Islam?","Der Heilige Koran","Tora","Psalter","Bibel"),fr:new Array("Quel est le livre sacré de l'Islam ?","Le Saint Coran","Torah","Psaumes","Bible"),it:new Array("Qual è il libro sacro dell'Islam?","Il Sacro Corano","Torah","Salmi","Bibbia"),es:new Array("¿Cuál es el libro sagrado del Islam?","El Sagrado Corán","Torá","Salmos","Biblia")}],
-  fel:[{tr:new Array("'Düşünüyorum, öyleyse varım' sözü kime aittir?","Descartes","Sokrates","Platon","Aristoteles"),en:new Array("Who said 'I think, therefore I am'?","Descartes","Socrates","Plato","Aristotle"),ru:new Array("Кому принадлежит фраза 'Я мыслю, следовательно, я существую'?","Декарт","Сократ","Платон","Аристотель"),ko:new Array("'나는 생각한다, 고로 존재한다'라는 말을 남긴 철학자는?","데카르트","소크라테스","플라톤","아리스토텔레스"),ja:new Array("「我思う、ゆえに我あり」と言った哲学者は誰ですか？","デカルト","ソクラテス","プラトン","アリストテレス"),zh:new Array("“我思故我在”是哪位哲学家的名言？","笛卡尔","苏格拉底","柏拉图","亚里士多德"),de:new Array("Wer sagte 'Ich denke, also bin ich'?","Descartes","Sokrates","Platon","Aristoteles"),fr:new Array("Qui a dit 'Je pense, donc je suis' ?","Descartes","Socrate","Platon","Aristote"),it:new Array("Chi disse 'Penso, dunque sono'?","Cartesio","Socrate","Platone","Aristotele"),es:new Array("¿Quién dijo 'Pienso, luego existo'?","Descartes","Sócrates","Platón","Aristóteles")}]
+  kim:[
+    ["Hidrojen","H"],["Helyum","He"],["Lityum","Li"],["Berilyum","Be"],["Bor","B"],["Karbon","C"],["Azot","N"],["Oksijen","O"],["Flor","F"],["Neon","Ne"],
+    ["Sodyum","Na"],["Magnezyum","Mg"],["Alüminyum","Al"],["Silisyum","Si"],["Fosfor","P"],["Kükürt","S"],["Klor","Cl"],["Argon","Ar"],["Potasyum","K"],["Kalsiyum","Ca"],
+    ["Skandiyum","Sc"],["Titanyum","Ti"],["Vanadyum","V"],["Krom","Cr"],["Mangan","Mn"],["Demir","Fe"],["Kobalt","Co"],["Nikel","Ni"],["Bakır","Cu"],["Çinko","Zn"],
+    ["Galyum","Ga"],["Germanyum","Ge"],["Arsenik","As"],["Selenyum","Se"],["Brom","Br"],["Kripton","Kr"],["Rubidyum","Rb"],["Stronsiyum","Sr"],["Gümüş","Ag"],["Kadmiyum","Cd"],
+    ["Kalay","Sn"],["Antimon","Sb"],["İyot","I"],["Ksenon","Xe"],["Sezyum","Cs"],["Baryum","Ba"],["Platin","Pt"],["Altın","Au"],["Cıva","Hg"],["Kurşun","Pb"],
+    ["Bizmut","Bi"],["Radon","Rn"],["Radyum","Ra"],["Uranyum","U"],["Su (Bileşik)","H2O"],["Tuz (Sodyum Klorür)","NaCl"],["Karbondioksit","CO2"],["Amonyak","NH3"],["Metan","CH4"],["Sülfürik Asit","H2SO4"]
+  ],
+  tur:[
+    ["Hızlı","Yavaş"],["Büyük","Küçük"],["Uzun","Kısa"],["Sıcak","Soğuk"],["Ağır","Hafif"],["Genç","Yaşlı"],["Zengin","Fakir"],["Güzel","Çirkin"],["Aydınlık","Karanlık"],["Sert","Yumuşak"],
+    ["Acı","Tatlı"],["Açık","Kapalı"],["Ak","Kara"],["Alçak","Yüksek"],["Artı","Eksi"],["Az","Çok"],["Barış","Savaş"],["Başlangıç","Son"],["Bayat","Taze"],["Beyaz","Siyah"],
+    ["Boş","Dolu"],["Cesur","Korkak"],["Cimri","Cömert"],["Çalışkan","Tembel"],["Dar","Geniş"],["Derin","Sığ"],["Dış","İç"],["Doğru","Yanlış"],["Dost","Düşman"],["Düz","Eğri"],
+    ["Erken","Geç"],["Eski","Yeni"],["Fayda","Zarar"],["Gece","Gündüz"],["Gelir","Gider"],["Gerçek","Hayal"],["Giriş","Çıkış"],["Güçlü","Zayıf"],["Hafif","Ağır"],["Hatırlamak","Unutmak"],
+    ["Islak","Kuru"],["İleri","Geri"],["İnce","Kalın"],["İyi","Kötü"],["Katı","Sıvı"],["Kış","Yaz"],["Kirli","Temiz"],["Kolay","Zor"],["Kuzey","Güney"],["Doğu","Batı"]
+  ],
+  ing:[
+    ["Apple","Elma"],["Book","Kitap"],["Water","Su"],["Sun","Güneş"],["Moon","Ay"],["Star","Yıldız"],["Tree","Ağaç"],["Flower","Çiçek"],["House","Ev"],["School","Okul"],
+    ["Teacher","Öğretmen"],["Student","Öğrenci"],["Friend","Arkadaş"],["Family","Aile"],["Mother","Anne"],["Father","Baba"],["Brother","Erkek Kardeş"],["Sister","Kız Kardeş"],["Child","Çocuk"],["Time","Zaman"],
+    ["Day","Gün"],["Night","Gece"],["Morning","Sabah"],["Evening","Akşam"],["Year","Yıl"],["Week","Hafta"],["Month","Ay"],["Today","Bugün"],["Tomorrow","Yarın"],["Yesterday","Dün"],
+    ["Red","Kırmızı"],["Blue","Mavi"],["Green","Yeşil"],["Yellow","Sarı"],["Black","Siyah"],["White","Beyaz"],["Cat","Kedi"],["Dog","Köpek"],["Bird","Kuş"],["Fish","Balık"],
+    ["Car","Araba"],["Train","Tren"],["Plane","Uçak"],["Ship","Gemi"],["Road","Yol"],["City","Şehir"],["Country","Ülke"],["World","Dünya"],["Sea","Deniz"],["Mountain","Dağ"],
+    ["Happy","Mutlu"],["Sad","Üzgün"],["Fast","Hızlı"],["Slow","Yavaş"],["Big","Büyük"],["Small","Küçük"],["Hot","Sıcak"],["Cold","Soğuk"],["Good","İyi"],["Bad","Kötü"]
+  ],
+  edb:[
+    ["Suç ve Ceza","Dostoyevski"],["Savaş ve Barış","Tolstoy"],["Sefiller","Victor Hugo"],["Don Kişot","Cervantes"],["Romeo ve Juliet","Shakespeare"],["Hamlet","Shakespeare"],["İlahi Komedya","Dante"],["Faust","Goethe"],["Madame Bovary","Flaubert"],["Yabancı","Albert Camus"],
+    ["Dönüşüm","Franz Kafka"],["1984","George Orwell"],["Hayvan Çiftliği","George Orwell"],["Küçük Prens","Saint-Exupery"],["Simyacı","Paulo Coelho"],["İnce Memed","Yaşar Kemal"],["Çalıkuşu","Reşat Nuri Güntekin"],["Yaban","Yakup Kadri"],["Tutunamayanlar","Oğuz Atay"],["Saatleri Ayarlama Enstitüsü","Ahmet Hamdi Tanpınar"],
+    ["Kürk Mantolu Madonna","Sabahattin Ali"],["Kuyucaklı Yusuf","Sabahattin Ali"],["Dokuzuncu Hariciye Koğuşu","Peyami Safa"],["Fatih-Harbiye","Peyami Safa"],["Araba Sevdası","Recaizade Mahmut Ekrem"],["İntibah","Namık Kemal"],["Vatan Yahut Silistre","Namık Kemal"],["Şair Evlenmesi","Şinasi"],["Mai ve Siyah","Halit Ziya Uşaklıgil"],["Aşk-ı Memnu","Halit Ziya Uşaklıgil"],
+    ["Eylül","Mehmet Rauf"],["Ateşten Gömlek","Halide Edip Adıvar"],["Sinekli Bakkal","Halide Edip Adıvar"],["Safahat","Mehmet Akif Ersoy"],["Çile","Necip Fazıl Kısakürek"],["Memleketimden İnsan Manzaraları","Nazım Hikmet"],["Semaver","Sait Faik Abasıyanık"],["Alemdağ'da Var Bir Yılan","Sait Faik Abasıyanık"],["Devlet Ana","Kemal Tahir"],["Esir Şehrin İnsanları","Kemal Tahir"],
+    ["Sessiz Ev","Orhan Pamuk"],["Beyaz Kale","Orhan Pamuk"],["Kara Kitap","Orhan Pamuk"],["Benim Adım Kırmızı","Orhan Pamuk"],["Anayurt Oteli","Yusuf Atılgan"],["Aylak Adam","Yusuf Atılgan"],["Puslu Kıtalar Atlası","İhsan Oktay Anar"],["Sergüzeşt","Samipaşazade Sezai"],["Felatun Bey ile Rakım Efendi","Ahmet Mithat Efendi"],["Taaşşuk-ı Talat ve Fitnat","Şemsettin Sami"]
+  ],
+  fel:[
+    ["Düşünüyorum, öyleyse varım","Descartes"],["Bildiğim tek şey hiçbir şey bilmediğimdir","Sokrates"],["İnsan toplumsal bir hayvandır","Aristoteles"],["İdealar kuramının kurucusu","Platon"],["Tanrı öldü / Üstinsan kavramı","Nietzsche"],["Ödev ahlakı ve Saf Aklın Eleştirisi","Immanuel Kant"],["Varoluş özden önce gelir","Jean-Paul Sartre"],["İnsan özgürlüğe mahkumdur","Jean-Paul Sartre"],["Aynı nehirde iki kez yıkanılmaz","Herakleitos"],["Varlık vardır, yokluk yoktur","Parmenides"],
+    ["Su her şeyin ilk nedenidir (Arkhe)","Thales"],["Hava her şeyin ilk nedenidir","Anaksimenes"],["Aperion (Sınırsız) kavramı","Anaksimandros"],["Atomcu felsefenin öncüsü","Demokritos"],["Mutluluk acıdan kaçınmaktır (Hazcılık)","Epiküros"],["Sorgulanmamış hayat yaşamaya değmez","Sokrates"],["Devlet adlı eserin yazarı","Platon"],["Nikomakhos'a Etik yazarı","Aristoteles"],["Toplum Sözleşmesi yazarı","J.J. Rousseau"],["Leviathan adlı eserin yazarı","Thomas Hobbes"],
+    ["İnsan insanın kurdudur","Thomas Hobbes"],["İnsan zihni boş bir levhadır (Tabula Rasa)","John Locke"],["Bilgi güçtür","Francis Bacon"],["Etika adlı eserin yazarı","Spinoza"],["Monadoloji kuramının sahibi","Leibniz"],["Diyalektik idealizmin kurucusu","Hegel"],["Diyalektik materyalizmin kurucusu","Karl Marx"],["Tractatus Logico-Philosophicus yazarı","Wittgenstein"],["Böyle Buyurdu Zerdüşt yazarı","Nietzsche"],["Varlık ve Zaman yazarı","Martin Heidegger"],
+    ["Sisifos Söyleni yazarı","Albert Camus"],["İkinci Cins yazarı","Simone de Beauvoir"],["Fenomenolojinin kurucusu","Edmund Husserl"],["Faydacı (Utilitarist) ahlak savunucusu","John Stuart Mill"],["Bilimsel devrimlerin yapısı (Paradigma)","Thomas Kuhn"],["Yanlışlanabilirlik ilkesi","Karl Popper"],["Sofist: İnsan her şeyin ölçüsüdür","Protagoras"],["Kinizm: Gölge etme başka ihsan istemem","Diyojen"],["İslam felsefesinde Muallim-i Sani","Farabi"],["El-Kanun fi't-Tıb yazarı","İbn-i Sina"],
+    ["Tehafütü'l-Felasife yazarı","Gazali"],["Tehafütü't-Tehafüt yazarı","İbn Rüşd"],["Mukaddime adlı eserin yazarı","İbn Haldun"],["Taoizm'in kurucusu","Lao Tzu"],["Konfüçyüsçülüğün kurucusu","Konfüçyüs"],["Ütopya adlı eserin yazarı","Thomas More"],["Güneş Ülkesi yazarı","Campanella"],["Yeni Atlantis yazarı","Francis Bacon"],["Şüphecilik (Septisizm) kurucusu","Pyrrhon"],["Stoacılığın kurucusu","Zeno"]
+  ]
 };
+Object.assign(BANK,{
+  hay:[
+    ["Kırmızı trafik ışığında ne yapılır?","Durulur"],["Yeşil trafik ışığında ne yapılır?","Geçilir"],["Sarı trafik ışığında ne yapılır?","Hazırlanılır"],["Acil yardım hattı numarası nedir?","112"],["Bir yılda kaç mevsim vardır?","4"],
+    ["Bir yılda kaç ay vardır?","12"],["Bir haftada kaç gün vardır?","7"],["Bir günde kaç saat vardır?","24"],["Güneş hangi yönden doğar?","Doğu"],["Güneş hangi yönden batar?","Batı"],
+    ["Yön bulmaya yarayan alet nedir?","Pusula"],["Kutup Yıldızı hangi yönü gösterir?","Kuzey"],["Ağaçların yosun tutan tarafı hangi yöndür?","Kuzey"],["Karınca yuvalarının ağzı hangi yöne bakar?","Güney"],["Türkiye'nin başkenti neresidir?","Ankara"],
+    ["İstiklal Marşı'mızın şairi kimdir?","Mehmet Akif Ersoy"],["İstiklal Marşı'mızın bestecisi kimdir?","Osman Zeki Üngör"],["23 Nisan hangi bayramdır?","Ulusal Egemenlik ve Çocuk Bayramı"],["29 Ekim hangi bayramdır?","Cumhuriyet Bayramı"],["19 Mayıs hangi bayramdır?","Atatürk'ü Anma, Gençlik ve Spor Bayramı"],
+    ["30 Ağustos hangi bayramdır?","Zafer Bayramı"],["15 Temmuz hangi gündür?","Demokrasi ve Milli Birlik Günü"],["Kış mevsiminin ilk ayı hangisidir?","Aralık"],["İlkbaharın ilk ayı hangisidir?","Mart"],["Yaz mevsiminin ilk ayı hangisidir?","Haziran"],
+    ["Sonbaharın ilk ayı hangisidir?","Eylül"],["Dişlerimizi günde en az kaç kez fırçalamalıyız?","2"],["Yaya geçidi nereden geçmek içindir?","Karşıdan karşıya"],["Okulda kurallara uymak neyi sağlar?","Düzeni"],["Tasarruf yapmak ne demektir?","Kaynakları dikkatli kullanmak"],
+    ["Elektriği boşa harcamamak için ne yaparız?","Gereksiz ışıkları kapatırız"],["Suyu tasarruflu kullanmak için ne yaparız?","Musluğu açık bırakmayız"],["Geri dönüşüm kutusuna ne atılır?","Kağıt, plastik, cam"],["Çöpler nereye atılmalıdır?","Çöp kutusuna"],["Sağlıklı büyümek için ne yapmalıyız?","Dengeli beslenmeliyiz"],
+    ["Spor yapmak vücudumuza ne kazandırır?","Sağlık ve güç"],["Deprem anında ne yapılmalıdır?","Çök-Kapan-Tutun"],["Deprem çantasında ne bulunmalıdır?","Su, fener, düdük"],["Yangın çıktığında hangi numara aranır?","112"],["Kızılay neye yardım eder?","Afetzedelere ve ihtiyaç sahiplerine"],
+    ["Yeşilay ne ile mücadele eder?","Zararlı alışkanlıklarla"],["TEMA Vakfı neyi korur?","Toprağı ve doğayı"],["Ailemizde kararlar nasıl alınmalıdır?","Ortaklaşa konuşarak"],["Arkadaşlarımıza nasıl davranmalıyız?","Saygılı ve nazik"],["Komşularımızla ilişkilerimiz nasıl olmalıdır?","Yardımsever ve iyi"],
+    ["Atatürk nerede doğmuştur?","Selanik"],["Atatürk'ün annesinin adı nedir?","Zübeyde Hanım"],["Atatürk'ün babasının adı nedir?","Ali Rıza Efendi"],["Atatürk'ün anıt mezarı nerededir?","Anıtkabir"],["Bayrağımızın renkleri nelerdir?","Kırmızı ve Beyaz"]
+  ],
+  sos:[
+    ["Dünya üzerinde kaç kıta vardır?","7"],["Dünyanın en büyük okyanusu hangisidir?","Pasifik Okyanusu"],["Türkiye hangi iki kıta arasında köprüdür?","Asya ve Avrupa"],["Haritada mavi renk neyi gösterir?","Deniz ve gölleri"],["Haritada yeşil renk neyi gösterir?","Alçak ovaları"],
+    ["Haritada kahverengi neyi gösterir?","Yüksek dağları"],["Ekvator dünyayı hangi iki yarım küreye böler?","Kuzey ve Güney"],["Başlangıç meridyeni nereden geçer?","Greenwich (Londra)"],["Türkiye hangi yarım kürededir?","Kuzey Yarım Küre"],["Kroki nedir?","Kuş bakışı kabataslak çizim"],
+    ["Ölçek nedir?","Haritadaki küçültme oranı"],["Nüfus sayımı neyi belirler?","Ülkedeki insan sayısını"],["İklim nedir?","Geniş alanda uzun süreli hava durumu"],["Hava durumu nedir?","Dar alanda kısa süreli atmosfer olayı"],["Erozyon nedir?","Toprağın su ve rüzgarla aşınması"],
+    ["Heyelan nedir?","Toprak kayması"],["Çığ nedir?","Kar kütlesinin yuvarlanması"],["Sel nedir?","Aşırı yağışla su baskını"],["Türkiye'nin en yüksek dağı hangisidir?","Ağrı Dağı"],["Türkiye'nin en büyük gölü hangisidir?","Van Gölü"],
+    ["Türkiye'nin en uzun nehri hangisidir?","Kızılırmak"],["Karadeniz Bölgesi'nde en çok ne yetişir?","Fındık ve Çay"],["Akdeniz Bölgesi'nde hangi iklim görülür?","Akdeniz İklimi"],["İç Anadolu'da hangi iklim görülür?","Karasal İklim"],["Üretim nedir?","Mal ve hizmet meydana getirme"],
+    ["Tüketim nedir?","Üretilen mal ve hizmetleri kullanma"],["Dağıtım nedir?","Ürünlerin tüketiciye ulaştırılması"],["Bütçe nedir?","Gelir ve gider planlaması"],["Tüketici hakları kurumuna ne denir?","Tüketici Hakem Heyeti"],["TSE damgası neyi gösterir?","Türk Standartlarına Uygunluğu"],
+    ["Anayasa nedir?","Devletin en temel yasası"],["Demokrasi nedir?","Halkın kendi kendini yönetmesi"],["Seçme ve seçilme yaşı Türkiye'de kaçtır?","18"],["TBMM hangi şehirdedir?","Ankara"],["Cumhurbaşkanı kim tarafından seçilir?","Halk"],
+    ["Vali kimi temsil eder?","Devleti ilde"],["Kaymakam kimi yönetir?","İlçeyi"],["Muhtar kimi yönetir?","Mahalle veya köyü"],["Belediye başkanı nasıl göreve gelir?","Seçimle"],["Sivil toplum kuruluşu (STK) ne demektir?","Gönüllü yardım kuruluşu"],
+    ["Tarihte parayı ilk kim bulmuştur?","Lidyalılar"],["Yazıyı ilk kim icat etmiştir?","Sümerler"],["İpek Yolu hangi kıtaları bağlar?","Asya ve Avrupa"],["Baharat Yolu nereden başlar?","Hindistan"],["İlk Türk devleti hangisidir?","Asya Hun Devleti"],
+    ["Orhun Yazıtları hangi devlete aittir?","Göktürkler"],["Uygurlar hangi alanda ilktir?","Yerleşik hayata geçen ilk Türkler"],["Malazgirt Savaşı ne zaman oldu?","1071"],["İstanbul ne zaman fethedildi?","1453"],["Piri Reis hangi alanda ünlüdür?","Haritacılık ve Denizcilik"]
+  ],
+  fiz:[
+    ["Kuvvetin SI birimi nedir?","Newton (N)"],["Enerjinin SI birimi nedir?","Joule (J)"],["Gücün SI birimi nedir?","Watt (W)"],["Basıncın SI birimi nedir?","Pascal (Pa)"],["Elektrik akımının birimi nedir?","Amper (A)"],
+    ["Gerilimin (Voltaj) birimi nedir?","Volt (V)"],["Elektrik direncinin birimi nedir?","Ohm"],["Frekansın birimi nedir?","Hertz (Hz)"],["Sıcaklığın SI birimi nedir?","Kelvin (K)"],["Kütlenin SI birimi nedir?","Kilogram (kg)"],
+    ["Zamanın SI birimi nedir?","Saniye (s)"],["Uzunluğun SI birimi nedir?","Metre (m)"],["Işık şiddetinin SI birimi nedir?","Kandela (cd)"],["Madde miktarının SI birimi nedir?","Mol"],["Hız formülü nedir?","Yol / Zaman"],
+    ["Newton'un 2. Yasası formülü nedir?","F = m . a"],["Yerçekimi ivmesi Dünya'da yaklaşık kaçtır?","9.8 m/s²"],["Işığın boşluktaki hızı yaklaşık kaçtır?","300.000 km/s"],["Ses en hızlı hangi ortamda yayılır?","Katılarda"],["Ses boşlukta yayılır mı?","Hayır, yayılmaz"],
+    ["Suyun deniz seviyesinde donma sıcaklığı nedir?","0 °C"],["Suyun deniz seviyesinde kaynama sıcaklığı nedir?","100 °C"],["Aynı cins elektrik yükleri birbirini ne yapar?","İter"],["Zıt cins elektrik yükleri birbirini ne yapar?","Çeker"],["Mıknatısın kaç kutbu vardır?","2 (N ve S)"],
+    ["Kaldırma kuvvetini kim bulmuştur?","Arşimet"],["Yerçekimi yasasını kim bulmuştur?","Isaac Newton"],["Görelilik (İzafiyet) teorisi kime aittir?","Albert Einstein"],["Radyoaktiviteyi kim keşfetmiştir?","Marie Curie"],["Alternatif akımı kim geliştirmiştir?","Nikola Tesla"],
+    ["Kinetik enerji neye bağlıdır?","Kütle ve Hız"],["Potansiyel enerji neye bağlıdır?","Kütle ve Yükseklik"],["Isı hangi aletle ölçülür?","Kalorimetre kabı"],["Sıcaklık hangi aletle ölçülür?","Termometre"],["Akım şiddeti hangi aletle ölçülür?","Ampermetre"],
+    ["Gerilim hangi aletle ölçülür?","Voltmetre"],["Kuvvet hangi aletle ölçülür?","Dinamometre"],["Kütle hangi aletle ölçülür?","Eşit kollu terazi"],["Açık hava basıncı hangi aletle ölçülür?","Barometre"],["Sıvı basıncı neye bağlıdır?","Derinlik ve Yoğunluk"],
+    ["Işık prizmadan geçince kaç ana renge ayrılır?","7"],["Gökkuşağının en üstündeki renk nedir?","Kırmızı"],["Düz aynada görüntü nasıldır?","Simetrik ve sanal"],["Çukur ayna ışığı ne yapar?","Toplar"],["Tümsek ayna ışığı ne yapar?","Dağıtır"],
+    ["İnce kenarlı mercek neyi düzeltir?","Hipermetrop"],["Kalın kenarlı mercek neyi düzeltir?","Miyop"],["Birim zamanda yapılan işe ne denir?","Güç"],["Sürtünme kuvveti harekete nasıl etki eder?","Zıt yönde zorlaştırır"],["Maddenin plazma hali nedir?","İyonize olmuş gaz"]
+  ],
+  biy:[
+    ["Hücrenin enerji santrali hangi organeldir?","Mitokondri"],["Bitkilerde fotosentez yapan organel nedir?","Kloroplast"],["Hücrede protein sentezi yapan organel nedir?","Ribozom"],["Hücre içi sindirim yapan organel nedir?","Lizozom"],["Salgı ve paketleme yapan organel nedir?","Golgi Aygıtı"],
+    ["Hücrenin yönetim merkezi nedir?","Çekirdek"],["DNA'nın açılımı nedir?","Deoksiribonükleik Asit"],["RNA'nın açılımı nedir?","Ribonükleik Asit"],["DNA'da Adenin'in karşısına ne gelir?","Timin"],["DNA'da Guanin'in karşısına ne gelir?","Sitozin"],
+    ["İnsanda sağlıklı vücut hücresinde kaç kromozom vardır?","46"],["İnsanda üreme hücrelerinde kaç kromozom vardır?","23"],["Kanı vücuda pompalayan organ hangisidir?","Kalp"],["İnsan kalbi kaç odacıklıdır?","4"],["Kanın pıhtılaşmasını sağlayan hücre nedir?","Trombosit (Kan pulcuğu)"],
+    ["Vücuda oksijen taşıyan kan hücresi nedir?","Alyuvar"],["Vücudu mikroplara karşı savunan kan hücresi nedir?","Akyuvar"],["En büyük iç organımız hangisidir?","Karaciğer"],["Vücudumuzdaki en büyük organ hangisidir?","Deri"],["Solunum sisteminin temel organı hangisidir?","Akciğer"],
+    ["Boşaltım sisteminin temel organı hangisidir?","Böbrek"],["Sindirim ağızda hangi besinle başlar?","Karbonhidratlar"],["Proteinlerin sindirimi nerede başlar?","Mide"],["Yağların sindirimi nerede başlar?","İnce bağırsak"],["Besinlerin emilimi en çok nerede olur?","İnce bağırsak"],
+    ["Suyun ve minerallerin emilimi nerede tamamlanır?","Kalın bağırsak"],["Sinir sisteminin en küçük yapı birimi nedir?","Nöron"],["Denge ve hareket merkezi beynin neresidir?","Beyincik"],["Solunum ve dolaşımı yöneten merkez nedir?","Omurilik soğanı"],["Refleksleri yöneten yapı nedir?","Omurilik"],
+    ["Gözde görüntünün ters oluştuğu tabaka nedir?","Ağ tabaka (Retina)"],["Kulakta dengeyi sağlayan yapı nedir?","Yarım daire kanalları"],["Bitkilerin su ve mineral taşıyan borusu nedir?","Ksilem (Odun borusu)"],["Bitkilerin organik besin taşıyan borusu nedir?","Floem (Soymuk borusu)"],["Fotosentezde hangi gaz tüketilir?","Karbondioksit (CO2)"],
+    ["Fotosentezde hangi gaz üretilir?","Oksijen (O2)"],["Oksijenli solunumda hangi gaz üretilir?","Karbondioksit (CO2)"],["Mantarlar fotosentez yapar mı?","Hayır, yapmaz"],["Bakteriler nasıl hücre yapısına sahiptir?","Prokaryot"],["İnsan ve hayvanlar nasıl hücre yapısına sahiptir?","Ökaryot"],
+    ["Mitoz bölünme sonucu kaç hücre oluşur?","2"],["Mayoz bölünme sonucu kaç hücre oluşur?","4"],["Kalıtsal çeşitlilik hangi bölünmede görülür?","Mayoz"],["Genel alıcı kan grubu hangisidir?","AB Rh+"],["Genel verici kan grubu hangisidir?","0 Rh-"],
+    ["Güneş ışığıyla vücutta sentezlenen vitamin hangisidir?","D Vitamini"],["Eksikliğinde gece körlüğü görülen vitamin nedir?","A Vitamini"],["Eksikliğinde skorbüt görülen vitamin nedir?","C Vitamini"],["Eksikliğinde kanın pıhtılaşması geciken vitamin nedir?","K Vitamini"],["Enzimlerin yapısında temel olarak ne bulunur?","Protein"]
+  ],
+  fen:[
+    ["Güneş sistemindeki en büyük gezegen hangisidir?","Jüpiter"],["Güneş'e en yakın gezegen hangisidir?","Merkür"],["Halkalarıyla ünlü gezegen hangisidir?","Satürn"],["Kızıl Gezegen olarak bilinen gezegen hangisidir?","Mars"],["Dünya'nın tek doğal uydusu nedir?","Ay"],
+    ["Ay Dünya etrafında bir turunu kaç günde tamamlar?","27.3 gün"],["Dünya Güneş etrafında bir turunu kaç günde tamamlar?","365 gün 6 saat"],["Dünya kendi ekseni etrafında bir turunu kaç saatte tamamlar?","24 saat"],["Mevsimlerin oluşma sebebi nedir?","Eksen eğikliği ve Dünya'nın dolanması"],["Gece ve gündüzün oluşma sebebi nedir?","Dünya'nın kendi ekseni etrafında dönmesi"],
+    ["Katı bir maddenin doğrudan gaza geçmesine ne denir?","Süblimleşme"],["Gaz bir maddenin doğrudan katıya geçmesine ne denir?","Kırağılaşma"],["Sıvının ısı alarak gaza geçmesine ne denir?","Buharlaşma"],["Gazın ısı vererek sıvıya geçmesine ne denir?","Yoğuşma"],["Katının ısı alarak sıvıya geçmesine ne denir?","Erime"],
+    ["Sıvının ısı vererek katıya geçmesine ne denir?","Donma"],["Saf maddeler kaça ayrılır?","2 (Element ve Bileşik)"],["Asitlerin pH değeri kaçtan küçüktür?","7"],["Bazların pH değeri kaçtan büyüktür?","7"],["Saf suyun pH değeri kaçtır?","7 (Nötr)"],
+    ["Turnusol kağıdını asitler hangi renge çevirir?","Kırmızı"],["Turnusol kağıdını bazlar hangi renge çevirir?","Mavi"],["Ses şiddeti birimi nedir?","Desibel (dB)"],["Işık yılı neyi ölçer?","Uzaklık (Mesafe)"],["Samanyolu nedir?","İçinde bulunduğumuz galaksi"],
+    ["Kutup Yıldızı hangi takımyıldızındadır?","Küçükayı"],["En parlak yıldız hangisidir?","Sirius"],["Fotosentez için ışık şart mıdır?","Evet, şarttır"],["Besin zincirinin ilk basamağında kim vardır?","Üreticiler (Bitkiler)"],["Atmosferde en çok bulunan gaz hangisidir?","Azot (%78)"],
+    ["Atmosferde ikinci en çok bulunan gaz hangisidir?","Oksijen (%21)"],["Sera etkisine en çok yol açan gaz nedir?","Karbondioksit"],["Ozon tabakası bizi hangi ışınlardan korur?","Ultraviyole (Morötesi)"],["Yenilenebilir enerji kaynağı hangisidir?","Güneş ve Rüzgar"],["Fosil yakıtlara örnek nedir?","Kömür, Petrol, Doğalgaz"],
+    ["Elektriği ileten maddelere ne denir?","İletken"],["Elektriği iletmeyen maddelere ne denir?","Yalıtkan"],["Bakır tel iletken midir yalıtkan mı?","İletken"],["Plastik ve cam iletken midir yalıtkan mı?","Yalıtkan"],["Devrede akımı açıp kapatan eleman nedir?","Anahtar"],
+    ["Basit makineler işten kazanç sağlar mı?","Hayır, kuvvetten veya yoldan sağlar"],["Kaldıraçta destek ortadaysa örnek nedir?","Tahterevalli ve Makas"],["Sabit makara kuvvetten kazanç sağlar mı?","Hayır, sadece yön değiştirir"],["Hareketli makara kuvvetten kazanç sağlar mı?","Evet, 2 kat sağlar"],["Bileşik makineler neyden oluşur?","Birden fazla basit makineden"],
+    ["Isı yalıtımı ne işe yarar?","Enerji tasarrufu sağlar"],["Katılarda ısı en çok nasıl yayılır?","İletim yoluyla"],["Sıvı ve gazlarda ısı nasıl yayılır?","Konveksiyon (Taşıma)"],["Güneş ışığı Dünya'ya nasıl ulaşır?","Işıma (Radyasyon)"],["Ses dalgaları enine midir boyuna mı?","Boyuna dalga"]
+  ],
+  din:[
+    ["İslam dininin kutsal kitabı hangisidir?","Kur'an-ı Kerim"],["İslam'ın şartı kaçtır?","5"],["İmanın şartı kaçtır?","6"],["Kur'an-ı Kerim hangi peygambere indirilmiştir?","Hz. Muhammed (s.a.v.)"],["Kur'an-ı Kerim hangi ayda indirilmeye başlanmıştır?","Ramazan Ayı"],
+    ["Kur'an-ı Kerim'in indirildiği gece hangisidir?","Kadir Gecesi"],["Kur'an-ı Kerim kaç cüzden oluşur?","30"],["Kur'an-ı Kerim'de kaç sure vardır?","114"],["Kur'an-ı Kerim'in ilk suresi hangisidir?","Fatiha Suresi"],["Kur'an-ı Kerim'in son suresi hangisidir?","Nas Suresi"],
+    ["Kur'an-ı Kerim'in en uzun suresi hangisidir?","Bakara Suresi"],["Kur'an-ı Kerim'in en kısa suresi hangisidir?","Kevser Suresi"],["Günde kaç vakit farz namaz vardır?","5"],["Cuma namazı haftanın hangi günü kılınır?","Cuma"],["Oruç hangi ayda tutulur?","Ramazan"],
+    ["Zekat kimlere verilir?","İhtiyaç sahiplerine"],["Hac ibadeti hangi şehirde yapılır?","Mekke"],["Kabe hangi şehirdedir?","Mekke"],["Hz. Muhammed'in kabri (Ravza-i Mutahhara) nerededir?","Medine"],["Ezanı ilk okuyan sahabe kimdir?","Bilal-i Habeşi"],
+    ["İlk halife kimdir?","Hz. Ebubekir"],["Adaletiyle tanınan ikinci halife kimdir?","Hz. Ömer"],["Kur'an-ı Kerim'i çoğaltan üçüncü halife kimdir?","Hz. Osman"],["Dördüncü halife kimdir?","Hz. Ali"],["Vahiy meleği kimdir?","Hz. Cebrail"],
+    ["Doğa olaylarını yöneten melek kimdir?","Hz. Mikail"],["Sura üfleyecek olan melek kimdir?","Hz. İsrafil"],["Ölüm meleği kimdir?","Hz. Azrail"],["İnsanların iyilik ve kötülüklerini yazan melekler kimdir?","Kiramen Katibin"],["Kabirde sorgu soran melekler kimdir?","Münker ve Nekir"],
+    ["İlk insan ve ilk peygamber kimdir?","Hz. Adem"],["Tufan olayı hangi peygamber zamanında olmuştur?","Hz. Nuh"],["Ateşe atılıp yanmayan peygamber kimdir?","Hz. İbrahim"],["Kuyuya atılan ve Mısır'a sultan olan peygamber kimdir?","Hz. Yusuf"],["Asasıyla Kızıldeniz'i ikiye yaran peygamber kimdir?","Hz. Musa"],
+    ["Zebur hangi peygambere verilmiştir?","Hz. Davud"],["Tevrat hangi peygambere verilmiştir?","Hz. Musa"],["İncil hangi peygambere verilmiştir?","Hz. İsa"],["Sabrıyla ünlü peygamber kimdir?","Hz. Eyyüp"],["Balığın karnında dua eden peygamber kimdir?","Hz. Yunus"],
+    ["Hicret hangi iki şehir arasında yapılmıştır?","Mekke'den Medine'ye"],["Hicret hangi yılda gerçekleşmiştir?","622"],["Bedir Savaşı hangi yılda yapılmıştır?","624"],["Uhud Savaşı hangi yılda yapılmıştır?","625"],["Hendek Savaşı hangi yılda yapılmıştır?","627"],
+    ["Hudeybiye Antlaşması hangi yılda yapılmıştır?","628"],["Mekke'nin fethi hangi yılda gerçekleşmiştir?","630"],["Veda Hutbesi hangi yılda okunmuştur?","632"],["Kelime-i Tevhid ne demektir?","Allah'tan başka ilah yoktur, Muhammed O'nun elçisidir"],["İhlas Suresi neyi anlatır?","Allah'ın birliğini (Tevhid)"]
+  ]
+});
 function sinifDersleri(kadIdx,sinIdx){
-  if(kadIdx===0)return new Array("mat","tur","fen","sos","ing","din");
+  if(kadIdx===0)return sinIdx<3?new Array("mat","tur","hay","ing","din"):new Array("mat","tur","fen","sos","ing","din");
   if(kadIdx===1)return new Array("mat","tur","fen",sinIdx===3?"ink":"sos","ing","din");
-  if(kadIdx===2&&sinIdx===0)return new Array("mat","edb","fen","tar","cog","ing","din");
-  return new Array("mat","edb","fen","tar","cog","ing","din","fel");
+  if(kadIdx===2&&sinIdx===0)return new Array("mat","edb","fiz","kim","biy","tar","cog","ing","din");
+  return new Array("mat","edb","fiz","kim","biy","tar","cog","ing","din","fel");
 }
 function L(){return T[prof.dil]||T.tr;}
 let d={mod:"solo",zorIdx:1,dersKod:"mat",puan:0,can:3,svy:1,dc:"",kalan:12,max:12,donma:0,aktif:false,dur:false,altin:50,rekor:0,kombo:0,jd:1,js:0,ja:1,je:1,jc:0,ciftPuan:0,soru:"",simge:"M",renk:"#e74c3c",dogru:0,yanlis:0,bos:0,topSure:0,oda:"",rol:"",rakipAd:"",benHazir:false,vsBittiGosterildi:false,magazaAcik:false,siklar:new Array(),sorulanlar:new Set()};
@@ -148,8 +258,8 @@ function dilUygula(){
   profYaz();
 }
 function dilAc(){
-  let butonlar=Object.entries(T).map(([kod,obj])=>`<button class="btn ${prof.dil===kod?'secili':''}" style="background:#121225;border:1px solid #00b894;padding:9px;font-size:13px" onclick="dilSec('${kod}')">${obj.ad}</button>`).join("");
-  modalAc(`<h3>🌍 ${L().diller}</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0">${butonlar}</div><button class="btn" style="background:#636e72;width:100%;margin-top:6px" onclick="modalKapat()">${L().kapat}</button>`);
+  let butonlar=Object.entries(T).map(([kod,obj])=>`<button type="button" class="btn ${prof.dil===kod?'secili':''}" style="background:#121225;border:1px solid #00b894;padding:9px;font-size:13px" onclick="dilSec('${kod}')">${obj.ad}</button>`).join("");
+  modalAc(`<h3>🌍 ${L().diller}</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0">${butonlar}</div><button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px" onclick="modalKapat()">${L().kapat}</button>`);
 }
 function dilSec(kod){prof.dil=kod;try{localStorage.setItem("hm_prof",JSON.stringify(prof));}catch(e){}dilUygula();modalKapat();}
 function profYaz(){
@@ -193,14 +303,14 @@ function profilAc(){
       <div class="kat-kare" id="k_3" style="background:#6c5ce7" onclick="kadSec(3)">${t.kad.at(3)}</div>
     </div>
     <div id="sinifAlani" style="display:flex;flex-direction:column;gap:5px;margin:8px 0"></div>
-    <button class="btn" style="background:#ffd32a;color:#121225;width:100%;margin-top:6px" onclick="profilKaydet()">${t.kaydet}</button>`);
+    <button type="button" class="btn" style="background:#ffd32a;color:#121225;width:100%;margin-top:6px" onclick="profilKaydet()">${t.kaydet}</button>`);
   kadSec(gKad);
 }
 function kadSec(idx){
   gKad=idx;let t=L();
   new Array(0,1,2,3).forEach(x=>{let b=document.getElementById("k_"+x);if(b)b.classList.toggle("secili",x===idx);});
   let bas=idx===0?1:(idx===1?5:(idx===2?9:1));
-  document.getElementById("sinifAlani").innerHTML=new Array(0,1,2,3).map(i=>`<button class="btn ${gSin===i?'secili':''}" style="background:#121225;border:1px solid #0984e3;padding:8px" onclick="sinifSec(${i})">${bas+i}${t.sinif}</button>`).join("");
+  document.getElementById("sinifAlani").innerHTML=new Array(0,1,2,3).map(i=>`<button type="button" class="btn ${gSin===i?'secili':''}" style="background:#121225;border:1px solid #0984e3;padding:8px" onclick="sinifSec(${i})">${bas+i}${t.sinif}</button>`).join("");
 }
 function sinifSec(i){gSin=i;kadSec(gKad);}
 function profilKaydet(){
@@ -214,13 +324,13 @@ function profilKaydet(){
 function modVeDersAc(){
   let t=L(),kodlar=sinifDersleri(prof.kadIdx,prof.sinIdx);
   if(!kodlar.includes(d.dersKod))d.dersKod=kodlar.at(0);
-  let renkler=new Array("#e74c3c","#2980b9","#27ae60","#f39c12","#8e44ad","#16a085","#d35400","#2c3e50"),mRenk=new Array("#00b894","#0984e3","#e17055","#d63031");
+  let renkler=new Array("#e74c3c","#2980b9","#27ae60","#f39c12","#8e44ad","#16a085","#d35400","#2c3e50","#00b894","#6c5ce7"),mRenk=new Array("#00b894","#0984e3","#e17055","#d63031");
   modalAc(`<h3>${prof.isim}</h3>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
       ${t.modlar.map((m,i)=>`<button type="button" class="btn ${d.zorIdx===i?'secili':''}" style="background:${mRenk.at(i)};padding:7px;font-size:12px" onclick="zorSec(${i})">${m}</button>`).join("")}
     </div>
     <div class="kat-grid">
-      ${kodlar.map((kod,i)=>`<div class="kat-kare ${d.dersKod===kod?'secili':''}" style="background:${renkler.at(i%8)};padding:10px 4px;font-size:12px" data-kod="${kod}" onclick="dersSec(this.dataset.kod)">${t.dersAd[kod]||kod}</div>`).join("")}
+      ${kodlar.map((kod,i)=>`<div class="kat-kare ${d.dersKod===kod?'secili':''}" style="background:${renkler.at(i%10)};padding:9px 4px;font-size:11px" data-kod="${kod}" onclick="dersSec(this.dataset.kod)">${t.dersAd[kod]||kod}</div>`).join("")}
     </div>
     <div style="display:flex;gap:6px;margin-top:8px">
       <button type="button" class="btn" style="background:#0984e3;flex:1" onclick="soloBasla()">${t.tek}</button>
@@ -228,131 +338,11 @@ function modVeDersAc(){
     </div>
     <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px;padding:8px" onclick="modalKapat()">${t.iptal}</button>`);
 }
-function soloBasla(){oyunBaslaMod("solo");}
-
 function zorSec(i){d.zorIdx=i;modVeDersAc();}
 function dersSec(kod){d.dersKod=kod;modVeDersAc();}
-async function skorKaydet(isim,skor){if(skor<=0)return;try{await fetch(FB+"/skorlar.json",{method:"POST",body:JSON.stringify({isim,skor})});}catch(e){}}
-async function skorAc(){
-  let t=L();modalAc(`<h3>${t.skor}</h3><p>...</p>`);
-  try{
-    let res=await(await fetch(FB+"/skorlar.json")).json(),map={};
-    if(res)Object.values(res).forEach(v=>{if(v&&v.isim&&(!map[v.isim]||v.skor>map[v.isim]))map[v.isim]=v.skor;});
-    let arr=Object.entries(map).sort((a,b)=>b.at(1)-a.at(1)).slice(0,10);
-    let h=arr.length?arr.map((x,i)=>`<div style="display:flex;justify-content:space-between;margin:6px 0;font-weight:bold"><span>${i+1}. ${x.at(0)}</span><span style="color:#00b894">${x.at(1)} ${t.puan}</span></div>`).join(""):"<p>-</p>";
-    modalAc(`<h3>${t.skor} (Top 10)</h3>${h}<br><button class="btn" style="background:#6c5ce7;width:100%" onclick="modalKapat()">${t.kapat}</button>`);
-  }catch(e){modalAc(`<h3>!</h3><button class="btn" onclick="modalKapat()">${t.kapat}</button>`);}
-}
+function soloBasla(){oyunBaslaMod("solo");}
 
-function guncelle(){
-  let t=L();
-  document.getElementById("ustTxt").textContent=t.can+":"+d.can+" P:"+d.puan+" S:"+d.svy;
-  document.getElementById("altinTxt").textContent=t.altin+":"+d.altin;
-  document.getElementById("mRekor").textContent=t.rekor+": "+d.rekor;
-  document.getElementById("dBtn").textContent=t.dondur+" ("+d.jd+")";
-  document.getElementById("sBtn").textContent="+10s ("+d.js+")";
-  document.getElementById("eBtn").textContent="50/50 ("+d.je+")";
-  document.getElementById("aBtn").textContent=t.atla+" ("+d.ja+")";
-}
-
-function soruUret(){
-  let t=L(),dil=T[prof.dil]?prof.dil:"tr",kod=d.dersKod;
-  if(SORULAR[kod]){
-    let havuz=SORULAR[kod],secilen=havuz.at(Math.floor(Math.random()*havuz.length));
-    let item=secilen[dil]||secilen.tr;
-    let siklar=new Array(item.at(1),item.at(2),item.at(3),item.at(4)).sort(()=>Math.random()-.5);
-    return {metin:item.at(0),cvp:item.at(1),simge:t.dersAd[kod].charAt(0).toUpperCase(),siklar};
-  }
-  let guc=(d.zorIdx+1)+prof.kadIdx+(d.svy-1),s1,s2,cvp,metin,simge="M";
-  while(true){
-    if(guc<=2){s1=4+Math.floor(Math.random()*15);s2=3+Math.floor(Math.random()*14);if(Math.random()<.5){cvp=s1+s2;metin=s1+" + "+s2+" = ?";simge="+";}else{cvp=s1*s2;metin=s1+" x "+s2+" = ?";simge="x";}}
-    else if(guc<=4){let a=3+Math.floor(Math.random()*7),x=4+Math.floor(Math.random()*11),b=5+Math.floor(Math.random()*15);cvp=x;metin=a+"x + "+b+" = "+(a*x+b)+" ("+t.xBul+")";simge="X";}
-    else{s1=28+Math.floor(Math.random()*55);s2=24+Math.floor(Math.random()*65);cvp=s1*s2;metin=s1+" x "+s2+" ("+t.soruEk+")";simge="x";}
-    if(!d.sorulanlar.has(metin)){d.sorulanlar.add(metin);break;}
-  }
-  let set=new Set(new Array(String(cvp)));
-  while(set.size<4){let fark=(Math.floor(Math.random()*5)+1)*(Math.abs(cvp)>100?10:2);let aday=cvp+(Math.random()<.5?fark:-fark);if(aday!==cvp&&aday>=0)set.add(String(aday));}
-  return {metin,cvp:String(cvp),simge,siklar:Array.from(set).sort(()=>Math.random()-.5)};
-}
-
-function yeniSoru(){
-  d.aktif=true;let t=L();
-  let ys=d.puan<40?1:(d.puan<90?2:(d.puan<150?3:4));if(ys>d.svy)d.svy=ys;
-  d.kalan=d.max=(d.mod=="vs"?15:12);d.donma=0;
-  let q=soruUret();d.dc=q.cvp;d.simge=q.simge;d.soru=q.metin;d.siklar=q.siklar;d.renk=uno.at(Math.floor(Math.random()*4));
-  let sEl=document.getElementById("soru");sEl.style.fontSize=q.metin.length>35?"15px":"20px";
-  document.getElementById("card").style.background=d.renk;
-  document.getElementById("dersEtiket").textContent=t.dersAd[d.dersKod]+" • "+t.modlar.at(d.zorIdx);
-  sEl.textContent=d.soru;document.getElementById("k1").textContent=document.getElementById("k2").textContent=d.simge;
-  const h=new Array("A","B","C","D");
-  document.getElementById("sikGrid").innerHTML=d.siklar.map((val,i)=>`<button class="sbtn" id="sik_${i}" style="background:${sikRenk.at(i)}" onclick="sikSec(${i})">${h.at(i)}) ${val}</button>`).join("");
-  guncelle();
-}
-
-async function sikSec(idx){
-  if(!d.aktif||d.dur||d.can<=0)return;let t=L();
-  if(d.siklar.at(idx)===d.dc){
-    d.topSure+=(d.max-d.kalan);d.dogru++;d.kombo++;let c=d.ciftPuan>0?2:1;if(d.ciftPuan>0)d.ciftPuan--;
-    let k=(10+(d.kombo-1)*2)*c;d.puan+=k;
-    if(d.mod=="solo")d.altin+=10*c;
-    else if(d.oda)fetch(`${FB}/odalar/${d.oda}/${d.rol}.json`,{method:"PATCH",body:JSON.stringify({puan:d.puan})});
-    document.getElementById("msg").textContent=t.harika+" +"+k+" "+t.puan;yeniSoru();
-  }else{d.yanlis++;d.can--;d.kombo=0;if(d.can<=0)bitti(t.dogrusu+": "+d.dc);else{document.getElementById("msg").textContent=t.yanlis+"! "+t.dogrusu+": "+d.dc;yeniSoru();}}
-}
-
-function baslat(){
-  let t=L();d.puan=0;d.svy=1;d.kombo=0;d.dur=false;d.dogru=0;d.yanlis=0;d.bos=0;d.topSure=0;d.ciftPuan=0;d.sorulanlar=new Set();
-  document.getElementById("karneKutu").style.display="none";document.getElementById("pBtn").textContent="II";document.getElementById("tBtn").style.display="none";
-  if(d.mod=="vs"){d.can=3;new Array("dBtn","sBtn","eBtn","aBtn","magBtn").forEach(id=>document.getElementById(id).style.display="none");document.getElementById("vsBanner").style.display="block";document.getElementById("vsBanner").textContent=t.vs+" | "+prof.isim+" VS "+d.rakipAd;}
-  else{d.can=3+d.jc;new Array("dBtn","sBtn","eBtn","aBtn","magBtn").forEach(id=>document.getElementById(id).style.display="inline-block");document.getElementById("vsBanner").style.display="none";}
-  yeniSoru();
-}
-
-async function bitti(sebep){
-  if(d.magazaAcik)modalKapat();let t=L();d.aktif=false;d.kombo=0;document.getElementById("sikGrid").innerHTML="";document.getElementById("card").style.background="#e74c3c";document.getElementById("soru").textContent=t.bitti+"\n"+d.puan+" "+t.puan;
-  if(d.mod=="vs"&&d.oda){
-    await fetch(`${FB}/odalar/${d.oda}/${d.rol}.json`,{method:"PATCH",body:JSON.stringify({puan:d.puan,bitti:true})});
-    document.getElementById("msg").textContent=t.rakipBekleniyor;
-    if(vsSonucTimer)clearInterval(vsSonucTimer);
-    vsSonucTimer=setInterval(async()=>{
-      if(!d.oda||d.vsBittiGosterildi)return;
-      let veri=await(await fetch(`${FB}/odalar/${d.oda}.json`)).json();
-      let rRol=d.rol==="p1"?"p2":"p1",rk=veri&&veri[rRol]?veri[rRol]:{};
-      if(rk.bitti){
-        d.vsBittiGosterildi=true;clearInterval(vsSonucTimer);
-        let rp=Number(rk.puan||0),tl=L();
-        if(d.puan>rp){konfetiPatlat();d.altin+=50;modalAc(`<h2 style="color:#ffd32a">🎉 ${tl.kazandin}</h2><p>${prof.isim}: ${d.puan} | ${d.rakipAd}: ${rp}</p><button class="btn" style="background:#0984e3;width:100%" onclick="vsSonucKapat()">${tl.tamam}</button>`);}
-        else if(d.puan<rp){modalAc(`<h2 style="color:#ff7675">${tl.kaybettin}</h2><p>${prof.isim}: ${d.puan} | ${d.rakipAd}: ${rp}</p><button class="btn" style="background:#0984e3;width:100%" onclick="vsSonucKapat()">${tl.tamam}</button>`);}
-        else{modalAc(`<h2 style="color:#00cec9">🤝 ${tl.berabere}</h2><p>${prof.isim}: ${d.puan} | ${d.rakipAd}: ${rp}</p><button class="btn" style="background:#0984e3;width:100%" onclick="vsSonucKapat()">${tl.tamam}</button>`);}
-        guncelle();
-      }
-    },800);
-  }else{
-    let fs=Math.max(0,d.puan-(d.yanlis+d.bos>d.dogru?10:0));if(fs>d.rekor)d.rekor=fs;skorKaydet(prof.isim,fs);
-    let k=document.getElementById("karneKutu");k.style.display="block";k.innerHTML=`<b>${t.seviye} ${d.svy}</b><br><b style="color:#ffd32a">${d.puan} ${t.puan}</b> | ${t.dogru}:${d.dogru} | ${t.yanlis}:${d.yanlis} | ${t.bos}:${d.bos}`;
-    document.getElementById("tBtn").style.display="block";
-  }
-  guncelle();
-}
-function vsSonucKapat(){d.oda="";modalKapat();document.getElementById("oyun").style.display="none";document.getElementById("menu").style.display="block";}
-
-function joker(tp){
-  if(!d.aktif||d.dur||d.can<=0)return;
-  if(tp=="d"&&d.jd>0){d.jd--;d.donma+=5;guncelle();}
-  else if(tp=="s"&&d.js>0){d.js--;d.kalan+=10;d.max=Math.max(d.max,d.kalan);guncelle();}
-  else if(tp=="e"&&d.je>0){d.je--;let s=0;d.siklar.forEach((v,i)=>{if(v!==d.dc&&s<2){let b=document.getElementById("sik_"+i);if(b){b.style.visibility="hidden";s++;}}});guncelle();}
-  else if(tp=="a"&&d.ja>0){d.ja--;d.bos++;yeniSoru();}
-}
-function duraklat(){if(!d.aktif||d.can<=0||d.mod=="vs")return;d.dur=!d.dur;document.getElementById("pBtn").textContent=d.dur?">":"II";document.getElementById("soru").textContent=d.dur?L().durak:d.soru;}
-function geriAc(){let esk=d.dur,t=L();d.dur=true;modalAc(`<h3>${t.kaydetSor}</h3><button class="btn" style="background:#00b894;width:100%;margin-bottom:6px" onclick="geriSec(true)">${t.kaydetBtn}</button><button class="btn" style="background:#ff4757;width:100%;margin-bottom:6px" onclick="geriSec(false)">${t.kaydetmeBtn}</button><button class="btn" style="background:#636e72;width:100%" onclick="d.dur=${esk};modalKapat()">${t.iptal}</button>`);}
-function geriSec(k){if(k&&d.mod=="solo"){if(d.puan>d.rekor)d.rekor=d.puan;skorKaydet(prof.isim,d.puan);}d.aktif=false;d.dur=false;d.oda="";modalKapat();guncelle();document.getElementById("oyun").style.display="none";document.getElementById("menu").style.display="block";}
-function magazaAc(){
-  d.magazaAcik=true;let t=L();
-  modalAc(`<h3>${t.magaza} (${t.altin}: ${d.altin})</h3><button class="btn" style="background:#0984e3;width:100%;margin:3px 0" onclick="al('d',30)">❄️ ${t.magItem.at(0)} - 30</button><button class="btn" style="background:#00b894;width:100%;margin:3px 0" onclick="al('e',40)">✂️ ${t.magItem.at(1)} - 40</button><button class="btn" style="background:#6c5ce7;width:100%;margin:3px 0" onclick="al('s',50)">⏱️ ${t.magItem.at(2)} - 50</button><button class="btn" style="background:#e94560;width:100%;margin:3px 0" onclick="al('c',60)">❤️ ${t.magItem.at(3)} - 60</button><button class="btn" style="background:#e17055;width:100%;margin:3px 0" onclick="al('a',70)">⏭️ ${t.magItem.at(4)} - 70</button><button class="btn" style="background:#fdcb6e;color:#121225;width:100%;margin:3px 0" onclick="al('2x',80)">⚡ ${t.magItem.at(5)} - 80</button><br><button class="btn" style="background:#636e72;width:100%;margin-top:6px" onclick="modalKapat()">${t.kapat}</button>`);
-}
-function al(tp,f){if(d.altin<f)return alert(L().yetersiz);d.altin-=f;if(tp=="d")d.jd++;else if(tp=="s")d.js++;else if(tp=="e")d.je++;else if(tp=="a")d.ja++;else if(tp=="2x")d.ciftPuan+=3;else{d.jc++;if(d.can>0)d.can++;}guncelle();if(d.magazaAcik)magazaAc();}
-setInterval(()=>{if(d.aktif&&!d.dur&&d.can>0){if(d.donma>0){d.donma-=0.05;document.getElementById("bar").style.background="#00cec9";}else{d.kalan-=0.05;let o=Math.max(0,d.kalan/d.max);document.getElementById("bar").style.width=(o*100)+"%";document.getElementById("bar").style.background=o>.5?"#00b894":(o>.25?"#ffd32a":"#ff4757");if(d.kalan<=0){d.bos++;d.can--;d.kombo=0;if(d.can<=0)bitti(L().sureDoldu);else yeniSoru();}}}},50);
-  function canliVsLobiAc(){
+function canliVsLobiAc(){
   let t=L();
   d.oda="";d.rol="";d.benHazir=false;d.rakipAd="";d.vsBittiGosterildi=false;
   if(lobiTimer)clearInterval(lobiTimer);
@@ -439,7 +429,138 @@ function lobiDinleBaslat(){
     }catch(e){}
   },700);
 }
-function oyunBaslaMod(mod){d.mod=mod;modalKapat();document.getElementById("menu").style.display="none";document.getElementById("oyun").style.display="block";baslat();} 
+function oyunBaslaMod(mod){d.mod=mod;modalKapat();document.getElementById("menu").style.display="none";document.getElementById("oyun").style.display="block";baslat();}
+async function skorKaydet(isim,skor){if(skor<=0)return;try{await fetch(FB+"/skorlar.json",{method:"POST",body:JSON.stringify({isim,skor})});}catch(e){}}
+async function skorAc(){
+  let t=L();modalAc(`<h3>${t.skor}</h3><p>...</p>`);
+  try{
+    let res=await(await fetch(FB+"/skorlar.json")).json(),map={};
+    if(res)Object.values(res).forEach(v=>{if(v&&v.isim&&(!map[v.isim]||v.skor>map[v.isim]))map[v.isim]=v.skor;});
+    let arr=Object.entries(map).sort((a,b)=>b.at(1)-a.at(1)).slice(0,10);
+    let h=arr.length?arr.map((x,i)=>`<div style="display:flex;justify-content:space-between;margin:6px 0;font-weight:bold"><span>${i+1}. ${x.at(0)}</span><span style="color:#00b894">${x.at(1)} ${t.puan}</span></div>`).join(""):"<p>-</p>";
+    modalAc(`<h3>${t.skor} (Top 10)</h3>${h}<br><button type="button" class="btn" style="background:#6c5ce7;width:100%" onclick="modalKapat()">${t.kapat}</button>`);
+  }catch(e){modalAc(`<h3>!</h3><button type="button" class="btn" onclick="modalKapat()">${t.kapat}</button>`);}
+}
+
+function guncelle(){
+  let t=L();
+  document.getElementById("ustTxt").textContent=t.can+":"+d.can+" P:"+d.puan+" S:"+d.svy;
+  document.getElementById("altinTxt").textContent=t.altin+":"+d.altin;
+  document.getElementById("mRekor").textContent=t.rekor+": "+d.rekor;
+  document.getElementById("dBtn").textContent=t.dondur+" ("+d.jd+")";
+  document.getElementById("sBtn").textContent="+10s ("+d.js+")";
+  document.getElementById("eBtn").textContent="50/50 ("+d.je+")";
+  document.getElementById("aBtn").textContent=t.atla+" ("+d.ja+")";
+}
+
+function soruUret(){
+  let t=L(),kod=d.dersKod,simge=(t.dersAd[kod]||"M").charAt(0).toUpperCase();
+  if(BANK[kod]){
+    let havuz=BANK[kod],idx=Math.floor(Math.random()*havuz.length),deneme=0;
+    while(d.sorulanlar.has(kod+"_"+idx)&&deneme<havuz.length*3){idx=Math.floor(Math.random()*havuz.length);deneme++;}
+    if(d.sorulanlar.size>=havuz.length-1){for(let k of d.sorulanlar)if(k.startsWith(kod+"_"))d.sorulanlar.delete(k);}
+    d.sorulanlar.add(kod+"_"+idx);
+    let cift=havuz.at(idx),soruHam=cift.at(0),cvp=cift.at(1),metin=soruHam;
+    if(kod==="cog")metin=`${t.baskentSoru} (${soruHam})?`;
+    else if(kod==="tar"||kod==="ink")metin=`${t.yilSoru} ${soruHam}?`;
+    else if(kod==="kim")metin=`${t.sembolSoru} (${soruHam})?`;
+    else if(kod==="tur")metin=`${t.zitSoru} "${soruHam}"?`;
+    else if(kod==="ing")metin=`${t.ingSoru} "${soruHam}"?`;
+    else if(kod==="edb")metin=`${t.yazarSoru} "${soruHam}"?`;
+    else if(kod==="fel")metin=`${t.filozofSoru} "${soruHam}"?`;
+    let set=new Set(new Array(cvp));
+    while(set.size<4){let r=havuz.at(Math.floor(Math.random()*havuz.length)).at(1);if(r!==cvp)set.add(r);}
+    return {metin,cvp,simge,siklar:Array.from(set).sort(()=>Math.random()-.5)};
+  }
+  let guc=(d.zorIdx+1)+prof.kadIdx+(d.svy-1),s1,s2,cvp,metin;
+  while(true){
+    if(guc<=2){s1=4+Math.floor(Math.random()*18);s2=3+Math.floor(Math.random()*16);if(Math.random()<.5){cvp=s1+s2;metin=s1+" + "+s2+" = ?";simge="+";}else{cvp=s1*s2;metin=s1+" x "+s2+" = ?";simge="x";}}
+    else if(guc<=4){let a=3+Math.floor(Math.random()*8),x=4+Math.floor(Math.random()*13),b=5+Math.floor(Math.random()*18);cvp=x;metin=a+"x + "+b+" = "+(a*x+b)+" ("+t.xBul+")";simge="X";}
+    else{s1=28+Math.floor(Math.random()*65);s2=24+Math.floor(Math.random()*75);cvp=s1*s2;metin=s1+" x "+s2+" ("+t.soruEk+")";simge="x";}
+    if(!d.sorulanlar.has(metin)){d.sorulanlar.add(metin);break;}
+  }
+  let set=new Set(new Array(String(cvp)));
+  while(set.size<4){let fark=(Math.floor(Math.random()*5)+1)*(Math.abs(cvp)>100?10:2);let aday=cvp+(Math.random()<.5?fark:-fark);if(aday!==cvp&&aday>=0)set.add(String(aday));}
+  return {metin,cvp:String(cvp),simge,siklar:Array.from(set).sort(()=>Math.random()-.5)};
+}
+
+function yeniSoru(){
+  d.aktif=true;let t=L();
+  let ys=d.puan<40?1:(d.puan<90?2:(d.puan<150?3:4));if(ys>d.svy)d.svy=ys;
+  d.kalan=d.max=(d.mod=="vs"?15:12);d.donma=0;
+  let q=soruUret();d.dc=q.cvp;d.simge=q.simge;d.soru=q.metin;d.siklar=q.siklar;d.renk=uno.at(Math.floor(Math.random()*4));
+  let sEl=document.getElementById("soru");sEl.style.fontSize=q.metin.length>35?"14px":"19px";
+  document.getElementById("card").style.background=d.renk;
+  document.getElementById("dersEtiket").textContent=(t.dersAd[d.dersKod]||d.dersKod)+" • "+t.modlar.at(d.zorIdx);
+  sEl.textContent=d.soru;document.getElementById("k1").textContent=document.getElementById("k2").textContent=d.simge;
+  const h=new Array("A","B","C","D");
+  document.getElementById("sikGrid").innerHTML=d.siklar.map((val,i)=>`<button type="button" class="sbtn" id="sik_${i}" style="background:${sikRenk.at(i)}" onclick="sikSec(${i})">${h.at(i)}) ${val}</button>`).join("");
+  guncelle();
+}
+
+async function sikSec(idx){
+  if(!d.aktif||d.dur||d.can<=0)return;let t=L();
+  if(d.siklar.at(idx)===d.dc){
+    d.topSure+=(d.max-d.kalan);d.dogru++;d.kombo++;let c=d.ciftPuan>0?2:1;if(d.ciftPuan>0)d.ciftPuan--;
+    let k=(10+(d.kombo-1)*2)*c;d.puan+=k;
+    if(d.mod=="solo")d.altin+=10*c;
+    else if(d.oda)fetch(`${FB}/odalar/${d.oda}/${d.rol}.json`,{method:"PATCH",body:JSON.stringify({puan:d.puan})});
+    document.getElementById("msg").textContent=t.harika+" +"+k+" "+t.puan;yeniSoru();
+  }else{d.yanlis++;d.can--;d.kombo=0;if(d.can<=0)bitti(t.dogrusu+": "+d.dc);else{document.getElementById("msg").textContent=t.yanlis+"! "+t.dogrusu+": "+d.dc;yeniSoru();}}
+}
+
+function baslat(){
+  let t=L();d.puan=0;d.svy=1;d.kombo=0;d.dur=false;d.dogru=0;d.yanlis=0;d.bos=0;d.topSure=0;d.ciftPuan=0;d.sorulanlar=new Set();
+  document.getElementById("karneKutu").style.display="none";document.getElementById("pBtn").textContent="II";document.getElementById("tBtn").style.display="none";
+  if(d.mod=="vs"){d.can=3;new Array("dBtn","sBtn","eBtn","aBtn","magBtn").forEach(id=>document.getElementById(id).style.display="none");document.getElementById("vsBanner").style.display="block";document.getElementById("vsBanner").textContent=t.vs+" | "+prof.isim+" VS "+d.rakipAd;}
+  else{d.can=3+d.jc;new Array("dBtn","sBtn","eBtn","aBtn","magBtn").forEach(id=>document.getElementById(id).style.display="inline-block");document.getElementById("vsBanner").style.display="none";}
+  yeniSoru();
+}
+
+async function bitti(sebep){
+  if(d.magazaAcik)modalKapat();let t=L();d.aktif=false;d.kombo=0;document.getElementById("sikGrid").innerHTML="";document.getElementById("card").style.background="#e74c3c";document.getElementById("soru").textContent=t.bitti+"\n"+d.puan+" "+t.puan;
+  if(d.mod=="vs"&&d.oda){
+    await fetch(`${FB}/odalar/${d.oda}/${d.rol}.json`,{method:"PATCH",body:JSON.stringify({puan:d.puan,bitti:true})});
+    document.getElementById("msg").textContent=t.rakipBekleniyor;
+    if(vsSonucTimer)clearInterval(vsSonucTimer);
+    vsSonucTimer=setInterval(async()=>{
+      if(!d.oda||d.vsBittiGosterildi)return;
+      let veri=await(await fetch(`${FB}/odalar/${d.oda}.json`)).json();
+      let rRol=d.rol==="p1"?"p2":"p1",rk=veri&&veri[rRol]?veri[rRol]:{};
+      if(rk.bitti){
+        d.vsBittiGosterildi=true;clearInterval(vsSonucTimer);
+        let rp=Number(rk.puan||0),tl=L();
+        if(d.puan>rp){konfetiPatlat();d.altin+=50;modalAc(`<h2 style="color:#ffd32a">🎉 ${tl.kazandin}</h2><p>${prof.isim}: ${d.puan} | ${d.rakipAd}: ${rp}</p><button type="button" class="btn" style="background:#0984e3;width:100%" onclick="vsSonucKapat()">${tl.tamam}</button>`);}
+        else if(d.puan<rp){modalAc(`<h2 style="color:#ff7675">${tl.kaybettin}</h2><p>${prof.isim}: ${d.puan} | ${d.rakipAd}: ${rp}</p><button type="button" class="btn" style="background:#0984e3;width:100%" onclick="vsSonucKapat()">${tl.tamam}</button>`);}
+        else{modalAc(`<h2 style="color:#00cec9">🤝 ${tl.berabere}</h2><p>${prof.isim}: ${d.puan} | ${d.rakipAd}: ${rp}</p><button type="button" class="btn" style="background:#0984e3;width:100%" onclick="vsSonucKapat()">${tl.tamam}</button>`);}
+        guncelle();
+      }
+    },800);
+  }else{
+    let fs=Math.max(0,d.puan-(d.yanlis+d.bos>d.dogru?10:0));if(fs>d.rekor)d.rekor=fs;skorKaydet(prof.isim,fs);
+    let k=document.getElementById("karneKutu");k.style.display="block";k.innerHTML=`<b>${t.seviye} ${d.svy}</b><br><b style="color:#ffd32a">${d.puan} ${t.puan}</b> | ${t.dogru}:${d.dogru} | ${t.yanlis}:${d.yanlis} | ${t.bos}:${d.bos}`;
+    document.getElementById("tBtn").style.display="block";
+  }
+  guncelle();
+}
+function vsSonucKapat(){d.oda="";modalKapat();document.getElementById("oyun").style.display="none";document.getElementById("menu").style.display="block";}
+
+function joker(tp){
+  if(!d.aktif||d.dur||d.can<=0)return;
+  if(tp=="d"&&d.jd>0){d.jd--;d.donma+=5;guncelle();}
+  else if(tp=="s"&&d.js>0){d.js--;d.kalan+=10;d.max=Math.max(d.max,d.kalan);guncelle();}
+  else if(tp=="e"&&d.je>0){d.je--;let s=0;d.siklar.forEach((v,i)=>{if(v!==d.dc&&s<2){let b=document.getElementById("sik_"+i);if(b){b.style.visibility="hidden";s++;}}});guncelle();}
+  else if(tp=="a"&&d.ja>0){d.ja--;d.bos++;yeniSoru();}
+}
+function duraklat(){if(!d.aktif||d.can<=0||d.mod=="vs")return;d.dur=!d.dur;document.getElementById("pBtn").textContent=d.dur?">":"II";document.getElementById("soru").textContent=d.dur?L().durak:d.soru;}
+function geriAc(){let esk=d.dur,t=L();d.dur=true;modalAc(`<h3>${t.kaydetSor}</h3><button type="button" class="btn" style="background:#00b894;width:100%;margin-bottom:6px" onclick="geriSec(true)">${t.kaydetBtn}</button><button type="button" class="btn" style="background:#ff4757;width:100%;margin-bottom:6px" onclick="geriSec(false)">${t.kaydetmeBtn}</button><button type="button" class="btn" style="background:#636e72;width:100%" onclick="d.dur=${esk};modalKapat()">${t.iptal}</button>`);}
+function geriSec(k){if(k&&d.mod=="solo"){if(d.puan>d.rekor)d.rekor=d.puan;skorKaydet(prof.isim,d.puan);}d.aktif=false;d.dur=false;d.oda="";modalKapat();guncelle();document.getElementById("oyun").style.display="none";document.getElementById("menu").style.display="block";}
+function magazaAc(){
+  d.magazaAcik=true;let t=L();
+  modalAc(`<h3>${t.magaza} (${t.altin}: ${d.altin})</h3><button type="button" class="btn" style="background:#0984e3;width:100%;margin:3px 0" onclick="al('d',30)">❄️ ${t.magItem.at(0)} - 30</button><button type="button" class="btn" style="background:#00b894;width:100%;margin:3px 0" onclick="al('e',40)">✂️ ${t.magItem.at(1)} - 40</button><button type="button" class="btn" style="background:#6c5ce7;width:100%;margin:3px 0" onclick="al('s',50)">⏱️ ${t.magItem.at(2)} - 50</button><button type="button" class="btn" style="background:#e94560;width:100%;margin:3px 0" onclick="al('c',60)">❤️ ${t.magItem.at(3)} - 60</button><button type="button" class="btn" style="background:#e17055;width:100%;margin:3px 0" onclick="al('a',70)">⏭️ ${t.magItem.at(4)} - 70</button><button type="button" class="btn" style="background:#fdcb6e;color:#121225;width:100%;margin:3px 0" onclick="al('2x',80)">⚡ ${t.magItem.at(5)} - 80</button><br><button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px" onclick="modalKapat()">${t.kapat}</button>`);
+}
+function al(tp,f){if(d.altin<f)return alert(L().yetersiz);d.altin-=f;if(tp=="d")d.jd++;else if(tp=="s")d.js++;else if(tp=="e")d.je++;else if(tp=="a")d.ja++;else if(tp=="2x")d.ciftPuan+=3;else{d.jc++;if(d.can>0)d.can++;}guncelle();if(d.magazaAcik)magazaAc();}
+setInterval(()=>{if(d.aktif&&!d.dur&&d.can>0){if(d.donma>0){d.donma-=0.05;document.getElementById("bar").style.background="#00cec9";}else{d.kalan-=0.05;let o=Math.max(0,d.kalan/d.max);document.getElementById("bar").style.width=(o*100)+"%";document.getElementById("bar").style.background=o>.5?"#00b894":(o>.25?"#ffd32a":"#ff4757");if(d.kalan<=0){d.bos++;d.can--;d.kombo=0;if(d.can<=0)bitti(L().sureDoldu);else yeniSoru();}}}},50);
 </script>
 </body>
 </html>
