@@ -387,8 +387,28 @@ const DERSLER=new Array("mat","tur","edb","hay","sos","ink","tar","cog","fen","f
 const DERS_RENK={mat:"#e74c3c",tur:"#e84393",edb:"#fd79a8",hay:"#00b894",sos:"#0984e3",ink:"#d63031",tar:"#e17055",cog:"#00cec9",fen:"#6c5ce7",fiz:"#2d3436",kim:"#a29bfe",biy:"#55efc4",ing:"#f39c12",din:"#16a085",fel:"#8e44ad"};
 function L(){return T[prof.dil]||T.tr;}
 function kaydetProf(){try{localStorage.setItem("hm_prof",JSON.stringify(prof));}catch(e){}}
-function kademeGuncelle(k){prof.kadIdx=k;prof.sinIdx=1;document.querySelectorAll(".kad-btn").forEach((b,i)=>b.classList.toggle("secili",i===k));let g=document.getElementById("sinifGrid");g.innerHTML="";for(let i=1;i<=4;i++)g.innerHTML+=`<button type="button" class="btn sin-btn ${i===1?'secili':''}" style="background:#00b894;padding:8px" onclick="sinifSec(${i})">${i}${L().sinif}</button>`;}
-function sinifSec(s){prof.sinIdx=s;document.querySelectorAll(".sin-btn").forEach((b,i)=>b.classList.toggle("secili",i+1===s));}
+function kademeSiniflari(k){return k===1?[5,6,7,8]:k===2?[9,10,11,12]:[1,2,3,4];}
+function aktifDersler(){
+  let k=prof.kadIdx,s=prof.sinIdx;
+  if(k===0)return s===4?["mat","fen","hay","din","tur","ing"]:["mat","fen","hay","din","tur"];
+  if(k===1)return s===8?["mat","tur","ink","din","ing","fen"]:["mat","tur","sos","din","ing","fen"];
+  let lise=["mat","tar","biy","cog","ing","fiz","din","edb"];
+  if(k===3||(k===2&&s>=10))lise.push("fel");
+  return lise;
+}
+function kademeGuncelle(k){
+  let siniflar=kademeSiniflari(k);
+  if(prof.kadIdx!==k||!siniflar.includes(prof.sinIdx))prof.sinIdx=siniflar[0];
+  prof.kadIdx=k;
+  document.querySelectorAll(".kad-btn").forEach((b,i)=>b.classList.toggle("secili",i===k));
+  let g=document.getElementById("sinifGrid");g.innerHTML="";
+  siniflar.forEach(s=>{g.innerHTML+=`<button type="button" class="btn sin-btn ${prof.sinIdx===s?'secili':''}" style="background:#00b894;padding:8px" onclick="sinifSec(${s})">${s}${L().sinif}</button>`;});
+}
+function sinifSec(s){
+  prof.sinIdx=s;let siniflar=kademeSiniflari(prof.kadIdx);
+  document.querySelectorAll(".sin-btn").forEach((b,i)=>b.classList.toggle("secili",siniflar[i]===s));
+}
+
 function arayuzGuncelle(){
   let t=L();
   document.getElementById("mRekor").textContent=t.rekor+": "+rekor;
