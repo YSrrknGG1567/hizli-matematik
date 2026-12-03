@@ -492,7 +492,144 @@ async function lobiKapat(){
     }catch(e){}
   }
 }
+async function odaKur(ozelMi){function sureFormat(ms){
+  let sn=Math.max(0,Math.ceil(ms/1000)),dk=Math.floor(sn/60),k=sn%60;
+  return (dk<10?"0":"")+dk+":"+(k<10?"0":"")+k;
+}
 async function odaKur(ozelMi){
+  let t=L(),kod=String(1000+Math.floor(Math.random()*9000)),bitis=Date.now()+180000;
+  d.oda=kod;d.rol="p1";d.benHazir=false;d.rakipAd="";d.odaBitis=bitis;
+  await fetch(`${FB}/odalar/${kod}.json`,{method:"PUT",body:JSON.stringify({surum:2,bitis,durum:"bekliyor",ozel:ozelMi,ders:d.dersKod,zor:d.zorIdx,p1:{ad:prof.isim||"P1",dil:prof.dil||"tr",hazir:false,puan:0,bitti:false},p2:{ad:"",dil:"en",hazir:false,puan:0,bitti:false}})});
+  lobiEkraniGoster(kod,ozelMi);
+}
+function lobiEkraniGoster(kod,ozelMi){
+  let t=L();
+  if(odaListeTimer){clearInterval(odaListeTimer);odaListeTimer=null;}
+  modalAc(`<div id="vsUstSarmal">${vsUstKutuHtml()}</div>
+    <div style="font-size:12px;color:#00cec9;margin-bottom:4px">${t.zorlukLbl}: ${t.modlar.at(d.zorIdx)} | ${t.dersLbl}: ${t.dersAd[d.dersKod]||d.dersKod}</div>
+    <div id="odaSureGoster" style="font-size:13px;font-weight:bold;color:#fdcb6e;margin-bottom:4px">⏳ ${sureFormat((d.odaBitis||Date.now())-Date.now())}</div>
+    ${ozelMi?`<div style="font-size:17px;font-weight:bold;color:#ffd32a;margin:4px 0">🔒 ${t.odaKodu}: ${kod}</div>`:""}
+    <div id="ortaHazirYazi" style="display:none;font-size:28px;font-weight:bold;color:#00b894;margin:6px 0">${t.hazir}</div>
+    <button type="button" class="btn" id="tiklaHazirBtn" style="background:#3d3d5c;color:#888;opacity:0.4;pointer-events:none;width:100%;margin:5px 0" disabled onclick="benHazirTikla()">${t.tiklaHazir}</button>
+    <button type="button" class="btn" id="vsBaslatBtn" style="background:#3d3d5c;color:#888;opacity:0.4;pointer-events:none;width:100%;margin:5px 0" disabled onclick="vsBaslatTikla()">${t.vsBaslat}</button>
+    <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px" onclick="lobiKapat()">${t.iptal}</button>`);
+  lobiButonDurum(Boolean(d.rakipAd));
+  lobiDinleBaslat();
+}
+function acikOdalarAc(){
+  if(lobiTimer)clearInterval(lobiTimer);
+  d.oda="";d.rol="";d.rakipAd="";d.benHazir=false;
+  odalarıYukle();
+  if(odaListeTimer)clearInterval(odaListeTimer);
+  odaListeTimer=setInterval(odalarıYukle,1500);
+}
+async function odalarıYukle(){
+  let t=L(),simdi=Date.now();
+  try{
+    let res=await(await fetch(`${FB}/odalar.json?t=${simdi}`)).json();
+    let liste=new Array();
+    if(res)Object.entries(res).forEach(([kod,v])=>{
+      if(!v||v.surum!==2||!v.bitis||simdi>=Number(v.bitis)){
+        fetch(`${FB}/odalar/${kod}.json`,{method:"DELETE"}).catch(()=>{});
+        return;
+      }
+      if(v.durum==="bekliyor"&&v.p1&&v.p1.ad&&(!v.p2||!v.p2.ad))liste.push({kod,v});
+    });
+    let kartlar=liste.length?liste.map(({kod,v})=>`<div class="oda-kart">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-weight:bold;font-size:14px">${bayrakAl(v.p1.dil)} ${v.p1.ad}</span>
+        <span style="font-size:12px;font-weight:bold;color:#fdcb6e">⏳ ${sureFormat(Number(v.bitis)-simdi)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:12px;color:#a2a8d3">${t.zorlukLbl}: ${t.modlar.at(Number(v.zor||1))} | ${t.dersLbl}: ${t.dersAd[v.ders]||v.ders}</span>
+        ${v.ozel?`<span style="color:#ff4757;font-weight:bold;font-size:12px">🔒 ${t.ozelOda}</span>`:""}
+      </div>
+      <button type="button" class="btn" style="background:#00b894;width:100%;padding:8px;font-size:13px" onclick="odayaKatilTikla('${kod}',${Boolean(v.ozel)})">${t.odaKatil}</button>
+    </div>`).join(""):`<p style="color:#a2a8d3;font-size:13px;margin:14px 0">${t.odaYok}</p>`;
+    modalAc(`${vsUstKutuHtml()}<h3>${t.acikOdalar}</h3><div style="max-height:260px;overflow-y:auto">${kartlar}</div><button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px" onclick="lobiKapat()">${t.iptal}</button>`);
+  }catch(e){}
+}
+function odayaKatilTikla(kod,ozelMi){
+  let t=L();
+  if(ozelMi){
+    if(odaListeTimer){clearInterval(odaListeTimer);odaListeTimer=null;}
+    modalAc(`${vsUstKutuHtml()}<h3>🔒 ${t.ozelOda}</h3>
+      <input id="ozelKodGiris" maxlength="4" placeholder="${t.kodGir}">
+      <button type="button" class="btn" style="background:#00b894;width:100%;margin-top:6px" onclick="ozelOdaDogrula('${kod}')">${t.odaKatil}</button>
+      <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px" onclick="acikOdalarAc()">${t.iptal}</button>`);
+  }else{odayaDirektGir(kod);}
+}
+function ozelOdaDogrula(hedefKod){
+  let girilen=(document.getElementById("ozelKodGiris").value||"").trim();
+  if(girilen===hedefKod)odayaDirektGir(hedefKod);
+}
+async function odayaDirektGir(kod){
+  let veri=await(await fetch(`${FB}/odalar/${kod}.json?t=${Date.now()}`)).json();
+  if(!veri||veri.surum!==2||Date.now()>=Number(veri.bitis||0)||veri.durum!=="bekliyor"||(veri.p2&&veri.p2.ad)){acikOdalarAc();return;}
+  d.oda=kod;d.rol="p2";d.benHazir=false;d.dersKod=veri.ders||"mat";d.zorIdx=Number(veri.zor||1);d.odaBitis=Number(veri.bitis);
+  d.rakipAd=veri.p1.ad;d.rakipDil=veri.p1.dil||"en";
+  await fetch(`${FB}/odalar/${kod}/p2.json`,{method:"PUT",body:JSON.stringify({ad:prof.isim||"P2",dil:prof.dil||"tr",hazir:false,puan:0,bitti:false})});
+  lobiEkraniGoster(kod,Boolean(veri.ozel));
+}
+async function benHazirTikla(){
+  if(!d.oda||!d.rakipAd)return;
+  d.benHazir=true;
+  document.getElementById("ortaHazirYazi").style.display="block";
+  await fetch(`${FB}/odalar/${d.oda}/${d.rol}.json`,{method:"PATCH",body:JSON.stringify({hazir:true})});
+}
+async function vsBaslatTikla(){
+  if(!d.oda||!d.rakipAd)return;
+  await fetch(`${FB}/odalar/${d.oda}.json`,{method:"PATCH",body:JSON.stringify({durum:"basladi"})});
+}
+function rakipBildirimGoster(){
+  let el=document.getElementById("rakipBildirim");
+  el.textContent=L().rakipHazir;
+  el.style.display="block";
+  setTimeout(()=>{el.style.display="none";},5000);
+}
+function lobiDinleBaslat(){
+  let rakipBildirildi=false;
+  if(lobiTimer)clearInterval(lobiTimer);
+  lobiTimer=setInterval(async()=>{
+    if(!d.oda)return;
+    try{
+      let veri=await(await fetch(`${FB}/odalar/${d.oda}.json?t=${Date.now()}`)).json();
+      if(!veri||veri.durum==="iptal"||(veri.bitis&&Date.now()>=Number(veri.bitis))){
+        let eskiOda=d.oda;
+        clearInterval(lobiTimer);
+        if(eskiOda)fetch(`${FB}/odalar/${eskiOda}.json`,{method:"DELETE"}).catch(()=>{});
+        acikOdalarAc();
+        return;
+      }
+      let sureEl=document.getElementById("odaSureGoster");
+      if(sureEl&&veri.bitis)sureEl.textContent="⏳ "+sureFormat(Number(veri.bitis)-Date.now());
+      let rRol=d.rol==="p1"?"p2":"p1",rk=veri[rRol]||{},ust=document.getElementById("vsUstSarmal"),hy=document.getElementById("ortaHazirYazi");
+      if(rk.ad&&rk.ad.trim()!==""){
+        let degisti=d.rakipAd!==rk.ad;
+        d.rakipAd=rk.ad;d.rakipDil=rk.dil||"en";
+        if(degisti&&ust)ust.innerHTML=vsUstKutuHtml();
+        lobiButonDurum(true);
+      }else{
+        let vardi=d.rakipAd!=="";
+        d.rakipAd="";d.benHazir=false;rakipBildirildi=false;
+        if(hy)hy.style.display="none";
+        if(vardi&&ust)ust.innerHTML=vsUstKutuHtml();
+        lobiButonDurum(false);
+      }
+      if(rk.hazir&&rk.ad&&!rakipBildirildi){rakipBildirildi=true;rakipBildirimGoster();}
+      if(veri.durum==="basladi"&&rk.ad){
+        clearInterval(lobiTimer);
+        modalKapat();
+        d.mod="vs";
+        document.getElementById("menu").style.display="none";
+        document.getElementById("oyun").style.display="block";
+        baslat();
+      }
+    }catch(e){}
+  },600);
+}
+function oyunBaslaMod(mod){d.mod=mod;modalKapat();document.getElementById("menu").style.display="none";document.getElementById("oyun").style.display="block";baslat();}
+
   let t=L(),kod=String(1000+Math.floor(Math.random()*9000));
   d.oda=kod;d.rol="p1";d.benHazir=false;d.rakipAd="";
   await fetch(`${FB}/odalar/${kod}.json`,{method:"PUT",body:JSON.stringify({durum:"bekliyor",ozel:ozelMi,ders:d.dersKod,zor:d.zorIdx,p1:{ad:prof.isim||"P1",dil:prof.dil||"tr",hazir:false,puan:0,bitti:false},p2:{ad:"",dil:"en",hazir:false,puan:0,bitti:false}})});
