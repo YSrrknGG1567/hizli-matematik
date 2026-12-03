@@ -896,6 +896,153 @@ function magazaAc(){
 }
 function al(tp,f){if(d.altin<f)return alert(L().yetersiz);d.altin-=f;if(tp=="d")d.jd++;else if(tp=="s")d.js++;else if(tp=="e")d.je++;else if(tp=="a")d.ja++;else if(tp=="2x")d.ciftPuan+=3;else{d.jc++;if(d.can>0)d.can++;}guncelle();if(d.magazaAcik)magazaAc();}
 setInterval(()=>{if(d.aktif&&!d.dur&&d.can>0){if(d.donma>0){d.donma-=0.05;document.getElementById("bar").style.background="#00cec9";}else{d.kalan-=0.05;let o=Math.max(0,d.kalan/d.max);document.getElementById("bar").style.width=(o*100)+"%";document.getElementById("bar").style.background=o>.5?"#00b894":(o>.25?"#ffd32a":"#ff4757");if(d.kalan<=0){d.bos++;d.can--;d.kombo=0;if(d.can<=0)bitti(L().sureDoldu);else yeniSoru();}}}},50);
+  Object.assign(ULKE_TARIH,{
+  tr:[
+    ["Yazı tarihte ilk kez hangi uygarlık tarafından icat edildi?","Sümerler","Mısırlılar","Hititler","Lidyalılar"],
+    ["Amerika kıtası Kristof Kolomb tarafından hangi yılda keşfedildi?","1492","1453","1789","1519"],
+    ["İstanbul Fatih Sultan Mehmet tarafından hangi yılda fethedildi?","1453","1071","1299","1517"],
+    ["Fransız İhtilali hangi yılda gerçekleşti?","1789","1492","1815","1914"],
+    ["İnsanoğlu Ay'a ilk kez hangi yılda ayak bastı?","1969","1957","1961","1975"],
+    ["Berlin Duvarı hangi yılda yıkıldı?","1989","1961","1945","1991"],
+    ["I. Dünya Savaşı hangi yılda başladı?","1914","1918","1939","1912"],
+    ["II. Dünya Savaşı hangi yılda sona erdi?","1945","1939","1918","1950"],
+    ["Avrupa'da modern matbaayı kim geliştirdi?","Johannes Gutenberg","Leonardo da Vinci","Galileo Galilei","Isaac Newton"],
+    ["Tarihte bilinen ilk yazılı antlaşma hangisidir?","Kadeş Antlaşması","Lozan Antlaşması","Versay Antlaşması","Magna Carta"]
+  ],
+  en:[
+    ["Which civilization first invented writing in history?","Sumerians","Egyptians","Hittites","Lydians"],
+    ["In what year did Christopher Columbus reach the Americas?","1492","1453","1789","1519"],
+    ["In what year was Constantinople (Istanbul) conquered?","1453","1071","1299","1517"],
+    ["In what year did the French Revolution begin?","1789","1492","1815","1914"],
+    ["In what year did humans first walk on the Moon?","1969","1957","1961","1975"],
+    ["In what year did the Berlin Wall fall?","1989","1961","1945","1991"],
+    ["In what year did World War I begin?","1914","1918","1939","1912"],
+    ["In what year did World War II end?","1945","1939","1918","1950"],
+    ["Who invented the movable-type printing press in Europe?","Johannes Gutenberg","Leonardo da Vinci","Galileo Galilei","Isaac Newton"],
+    ["What is the earliest known peace treaty in world history?","Treaty of Kadesh","Treaty of Versailles","Magna Carta","Treaty of Westphalia"]
+  ],
+  ru:[
+    ["Какая цивилизация первой изобрела письменность в истории?","Шумеры","Египтяне","Хетты","Лидийцы"],
+    ["В каком году Христофор Колумб открыл Америку?","1492","1453","1789","1519"],
+    ["В каком году был взят Константинополь (Стамбул)?","1453","1071","1299","1517"],
+    ["В каком году началась Великая французская революция?","1789","1492","1815","1914"],
+    ["В каком году человек впервые ступил на Луну?","1969","1957","1961","1975"],
+    ["В каком году пала Берлинская стена?","1989","1961","1945","1991"],
+    ["В каком году началась Первая мировая война?","1914","1918","1939","1912"],
+    ["В каком году закончилась Вторая мировая война?","1945","1939","1918","1950"],
+    ["Кто изобрёл печатный станок в Европе?","Иоганн Гутенберг","Леонардо да Винчи","Галилео Галилей","Исаак Ньютон"],
+    ["Какой мирный договор считается древнейшим в истории?","Кадешский договор","Версальский договор","Великая хартия вольностей","Вестфальский мир"]
+  ],
+  ar:[
+    ["ما هي الحضارة التي اخترعت الكتابة لأول مرة في التاريخ؟","السومريون","المصريون القدماء","الحيثيون","الليديون"],
+    ["في أي عام وصل كريستوفر كولومبوس إلى الأمريكتين؟","1492","1453","1789","1519"],
+    ["في أي عام تم فتح القسطنطينية (إسطنبول)؟","1453","1071","1299","1517"],
+    ["في أي عام اندلعت الثورة الفرنسية؟","1789","1492","1815","1914"],
+    ["في أي عام هبط الإنسان على سطح القمر لأول مرة؟","1969","1957","1961","1975"],
+    ["في أي عام سقط جدار برلين؟","1989","1961","1945","1991"],
+    ["في أي عام بدأت الحرب العالمية الأولى؟","1914","1918","1939","1912"],
+    ["في أي عام انتهت الحرب العالمية الثانية؟","1945","1939","1918","1950"],
+    ["من اخترع المطبعة ذات الحروف المتحركة في أوروبا؟","يوهانس غوتنبرغ","ليوناردو دا فينشي","غاليليو غاليلي","إسحاق نيوتن"],
+    ["ما هي أقدم معاهدة سلام مكتوبة في تاريخ العالم؟","معاهدة قادش","معاهدة فرساي","الماغنا كارتا","صلح وستفاليا"]
+  ],
+  fa:[
+    ["خط برای نخستین بار در تاریخ توسط کدام تمدن اختراع شد؟","سومریان","مصریان باستان","هیتی‌ها","لیدی‌ها"],
+    ["کریستف کلمب در چه سالی قاره آمریکا را کشف کرد؟","1492","1453","1789","1519"],
+    ["قسطنطنیه (استانبول) در چه سالی فتح شد؟","1453","1071","1299","1517"],
+    ["انقلاب کبیر فرانسه در چه سالی آغاز شد؟","1789","1492","1815","1914"],
+    ["انسان برای نخستین بار در چه سالی بر کره ماه قدم گذاشت؟","1969","1957","1961","1975"],
+    ["دیوار برلین در چه سالی فرو ریخت؟","1989","1961","1945","1991"],
+    ["جنگ جهانی اول در چه سالی آغاز شد؟","1914","1918","1939","1912"],
+    ["جنگ جهانی دوم در چه سالی به پایان رسید؟","1945","1939","1918","1950"],
+    ["چه کسی صنعت چاپ مدرن را در اروپا اختراع کرد؟","یوهانس گوتنبرگ","لئوناردو دا وینچی","گالیله","اسحاق نیوتن"],
+    ["قدیمی‌ترین پیمان صلح مکتوب در تاریخ جهان کدام است؟","پیمان کادش","پیمان ورسای","ماگنا کارتا","صلح وستفاليا"]
+  ],
+  ko:[
+    ["역사상 최초로 문자를 발명한 문명은 어디인가요?","수메르 문명","이집트 문명","히타이트","리디아"],
+    ["크리스토퍼 콜럼버스가 아메리카 대륙에 도달한 해는?","1492년","1453년","1789년","1519년"],
+    ["콘스탄티노폴리스(이스탄불)가 정복된 해는 몇 년인가요?","1453년","1071년","1299년","1517년"],
+    ["프랑스 혁명이 일어난 해는 몇 년인가요?","1789년","1492년","1815년","1914년"],
+    ["인류가 최초로 달에 발을 디딘 해는 몇 년인가요?","1969년","1957년","1961년","1975년"],
+    ["베를린 장벽이 붕괴된 해는 몇 년인가요?","1989년","1961년","1945년","1991년"],
+    ["제1차 세계 대전이 시작된 해는 몇 년인가요?","1914년","1918년","1939년","1912년"],
+    ["제2차 세계 대전이 끝난 해는 몇 년인가요?","1945년","1939년","1918년","1950년"],
+    ["유럽에서 금속 활자 인쇄술을 발명한 인물은?","요하네스 구텐베르크","레오나르도 다 빈치","갈릴레오 갈릴레이","아이작 뉴턴"],
+    ["세계사 최초의 성문 평화 조약으로 알려진 것은?","카데시 조약","베르사유 조약","마그나 카르타","베스트팔렌 조약"]
+  ],
+  ja:[
+    ["歴史上最初に文字を発明した文明はどれですか？","シュメール文明","エジプト文明","ヒッタイト","リディア"],
+    ["コロンブスがアメリカ大陸に到達したのは何年ですか？","1492年","1453年","1789年","1519年"],
+    ["コンスタンティノープル（イスタンブール）が陥落したのは何年ですか？","1453年","1071年","1299年","1517年"],
+    ["フランス革命が始まったのは何年ですか？","1789年","1492年","1815年","1914年"],
+    ["人類が初めて月面に降り立ったのは何年ですか？","1969年","1957年","1961年","1975年"],
+    ["ベルリンの壁が崩壊したのは何年ですか？","1989年","1961年","1945年","1991年"],
+    ["第一次世界大戦が始まったのは何年ですか？","1914年","1918年","1939年","1912年"],
+    ["第二次世界大戦が終わったのは何年ですか？","1945年","1939年","1918年","1950年"],
+    ["ヨーロッパで活版印刷技術を発明したのは誰ですか？","ヨハネス・グーテンベルク","レオナルド・ダ・ヴィンチ","ガリレオ・ガリレイ","アイザック・ニュートン"],
+    ["世界史上最古の成文平和条約として知られるものは？","カデシュ条約","ヴェルサイユ条約","マグナ・カルタ","ウェストファリア条約"]
+  ],
+  zh:[
+    ["历史上最早发明文字的是哪个文明？","苏美尔文明","古埃及文明","赫梯文明","吕底亚"],
+    ["克里斯托弗·哥伦布在哪一年抵达美洲？","1492年","1453年","1789年","1519年"],
+    ["君士坦丁堡（伊斯坦布尔）在哪一年被攻克？","1453年","1071年","1299年","1517年"],
+    ["法国大革命爆发于哪一年？","1789年","1492年","1815年","1914年"],
+    ["人类首次登上月球是在哪一年？","1969年","1957年","1961年","1975年"],
+    ["柏林墙倒塌于哪一年？","1989年","1961年","1945年","1991年"],
+    ["第一次世界大战爆发于哪一年？","1914年","1918年","1939年","1912年"],
+    ["第二次世界大战结束于哪一年？","1945年","1939年","1918年","1950年"],
+    ["谁在欧洲发明了活字印刷机？","约翰内斯·古腾堡","列奥纳多·达·芬奇","伽利略","艾萨克·牛顿"],
+    ["世界历史上已知最早的书面和平条约是什么？","卡迭石和约","凡尔赛条约","大宪章","威斯特伐利亚和约"]
+  ],
+  de:[
+    ["Welche Zivilisation erfand in der Geschichte zuerst die Schrift?","Sumerer","Ägypter","Hethiter","Lyder"],
+    ["In welchem Jahr erreichte Christoph Kolumbus Amerika?","1492","1453","1789","1519"],
+    ["In welchem Jahr wurde Konstantinopel (Istanbul) erobert?","1453","1071","1299","1517"],
+    ["In welchem Jahr begann die Französische Revolution?","1789","1492","1815","1914"],
+    ["In welchem Jahr betrat der erste Mensch den Mond?","1969","1957","1961","1975"],
+    ["In welchem Jahr fiel die Berliner Mauer?","1989","1961","1945","1991"],
+    ["In welchem Jahr begann der Erste Weltkrieg?","1914","1918","1939","1912"],
+    ["In welchem Jahr endete der Zweite Weltkrieg?","1945","1939","1918","1950"],
+    ["Wer erfand in Europa den Buchdruck mit beweglichen Lettern?","Johannes Gutenberg","Leonardo da Vinci","Galileo Galilei","Isaac Newton"],
+    ["Welcher Vertrag gilt als der älteste schriftliche Friedensvertrag der Welt?","Vertrag von Kadesch","Vertrag von Versailles","Magna Carta","Westfälischer Friede"]
+  ],
+  fr:[
+    ["Quelle civilisation a inventé l'écriture pour la première fois ?","Les Sumériens","Les Égyptiens","Les Hittites","Les Lydiens"],
+    ["En quelle année Christophe Colomb a-t-il atteint l'Amérique ?","1492","1453","1789","1519"],
+    ["En quelle année Constantinople (Istanbul) a-t-elle été conquise ?","1453","1071","1299","1517"],
+    ["En quelle année a débuté la Révolution française ?","1789","1492","1815","1914"],
+    ["En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?","1969","1957","1961","1975"],
+    ["En quelle année le mur de Berlin est-il tombé ?","1989","1961","1945","1991"],
+    ["En quelle année la Première Guerre mondiale a-t-elle commencé ?","1914","1918","1939","1912"],
+    ["En quelle année la Seconde Guerre mondiale s'est-elle terminée ?","1945","1939","1918","1950"],
+    ["Qui a inventé l'imprimerie à caractères mobiles en Europe ?","Johannes Gutenberg","Léonard de Vinci","Galilée","Isaac Newton"],
+    ["Quel est le plus ancien traité de paix écrit de l'histoire ?","Traité de Qadesh","Traité de Versailles","Magna Carta","Traités de Westphalie"]
+  ],
+  it:[
+    ["Quale civiltà inventò per prima la scrittura nella storia?","Sumeri","Egizi","Ittiti","Lidi"],
+    ["In che anno Cristoforo Colombo raggiunse l'America?","1492","1453","1789","1519"],
+    ["In che anno fu conquistata Costantinopoli (Istanbul)?","1453","1071","1299","1517"],
+    ["In che anno iniziò la Rivoluzione francese?","1789","1492","1815","1914"],
+    ["In che anno l'uomo mise piede sulla Luna per la prima volta?","1969","1957","1961","1975"],
+    ["In che anno cadde il Muro di Berlino?","1989","1961","1945","1991"],
+    ["In che anno iniziò la Prima Guerra Mondiale?","1914","1918","1939","1912"],
+    ["In che anno finì la Seconda Guerra Mondiale?","1945","1939","1918","1950"],
+    ["Chi inventò la stampa a caratteri mobili in Europa?","Johannes Gutenberg","Leonardo da Vinci","Galileo Galilei","Isaac Newton"],
+    ["Qual è il più antico trattato di pace scritto della storia?","Trattato di Qadesh","Trattato di Versailles","Magna Carta","Pace di Vestfalia"]
+  ],
+  es:[
+    ["¿Qué civilización inventó por primera vez la escritura en la historia?","Sumerios","Egipcios","Hititas","Lidios"],
+    ["¿En qué año llegó Cristóbal Colón a América?","1492","1453","1789","1519"],
+    ["¿En qué año fue conquistada Constantinopla (Estambul)?","1453","1071","1299","1517"],
+    ["¿En qué año comenzó la Revolución francesa?","1789","1492","1815","1914"],
+    ["¿En qué año pisó el ser humano la Luna por primera vez?","1969","1957","1961","1975"],
+    ["¿En qué año cayó el Muro de Berlín?","1989","1961","1945","1991"],
+    ["¿En qué año comenzó la Primera Guerra Mundial?","1914","1918","1939","1912"],
+    ["¿En qué año terminó la Segunda Guerra Mundial?","1945","1939","1918","1950"],
+    ["¿Quién inventó la imprenta de tipos móviles en Europa?","Johannes Gutenberg","Leonardo da Vinci","Galileo Galilei","Isaac Newton"],
+    ["¿Cuál es el tratado de paz escrito más antiguo de la historia?","Tratado de Qadesh","Tratado de Versalles","Carta Magna","Paz de Westfalia"]
+  ]
+});
+
 </script>
 </body>
 </html>
