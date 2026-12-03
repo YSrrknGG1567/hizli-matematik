@@ -1138,6 +1138,178 @@ const COG_GENEL=[
   {tr:["Dünya üzerinde kaç kıta vardır?","7","5","6","8"],en:["How many continents are there on Earth?","7","5","6","8"],ru:["Сколько континентов на Земле?","7","5","6","8"],ar:["كم عدد القارات على كوكب الأرض؟","7","5","6","8"],fa:["در کره زمین چند قاره وجود دارد؟","7","5","6","8"],ko:["지구에는 몇 개의 대륙이 있나요?","7","5","6","8"],ja:["地球にはいくつの大陸がありますか？","7","5","6","8"],zh:["地球上有多少个大洲？","7","5","6","8"],de:["Wie viele Kontinente gibt es auf der Erde?","7","5","6","8"],fr:["Combien y a-t-il de continents sur Terre ?","7","5","6","8"],it:["Quanti continenti ci sono sulla Terra?","7","5","6","8"],es:["¿Cuántos continentes hay en la Tierra?","7","5","6","8"]},
   {tr:["Yüzölçümü bakımından dünyanın en büyük ülkesi hangisidir?","Rusya","Kanada","Çin","ABD"],en:["Which is the largest country in the world by area?","Russia","Canada","China","USA"],ru:["Какая самая большая страна в мире по площади?","Россия","Канада","Китай","США"],ar:["ما هي أكبر دولة في العالم من حيث المساحة؟","روسيا","كندا","الصين","الولايات المتحدة"],fa:["پهناورترین کشور جهان از نظر مساحت کدام است؟","روسیه","کانادا","چین","آمریکا"],ko:["면적 기준으로 세계에서 가장 큰 나라는 어디인가요?","러시아","캐나다","중국","미국"],ja:["面積が世界で最も大きい国はどこですか？","ロシア","カナダ","中国","アメリカ"],zh:["按面积计算世界上最大的国家是哪个？","俄罗斯","加拿大","中国","美国"],de:["Welches ist flächenmäßig das größte Land der Welt?","Russland","Kanada","China","USA"],fr:["Quel est le plus grand pays du monde par superficie ?","Russie","Canada","Chine","États-Unis"],it:["Qual è il paese più grande del mondo per superficie?","Russia","Canada","Cina","Stati Uniti"],es:["¿Cuál es el país más grande del mundo por superficie?","Rusia","Canadá","China","Estados Unidos"]}
 ];
+const EK_HAVUZ={
+  fiz:[
+    ["Kuvvetin SI birimi nedir?","Newton (N)"],["Enerjinin SI birimi nedir?","Joule (J)"],["Gücün SI birimi nedir?","Watt (W)"],["Basıncın SI birimi nedir?","Pascal (Pa)"],["Elektrik akımının birimi nedir?","Amper (A)"],
+    ["Voltaj (Gerilim) birimi nedir?","Volt (V)"],["Elektrik direncinin birimi nedir?","Ohm"],["Frekansın birimi nedir?","Hertz (Hz)"],["Sıcaklığın SI birimi nedir?","Kelvin (K)"],["Kütlenin SI birimi nedir?","Kilogram (kg)"],
+    ["Zamanın SI birimi nedir?","Saniye (s)"],["Uzunluğun SI birimi nedir?","Metre (m)"],["Işık şiddetinin birimi nedir?","Kandela (cd)"],["Hız formülü nedir?","Yol / Zaman"],["Newton'un 2. Yasası nedir?","F = m . a"],
+    ["Yerçekimi ivmesi yaklaşık kaçtır?","9.8 m/s²"],["Işığın boşluktaki hızı kaçtır?","300.000 km/s"],["Ses en hızlı nerede yayılır?","Katılarda"],["Suyun donma sıcaklığı nedir?","0 °C"],["Suyun kaynama sıcaklığı nedir?","100 °C"],
+    ["Kaldırma kuvvetini kim buldu?","Arşimet"],["Yerçekimi yasasını kim buldu?","Isaac Newton"],["Görelilik teorisi kime aittir?","Albert Einstein"],["Alternatif akımı kim geliştirdi?","Nikola Tesla"],["Radyoaktiviteyi kim keşfetti?","Marie Curie"],
+    ["Sıcaklık hangi aletle ölçülür?","Termometre"],["Akım şiddeti hangi aletle ölçülür?","Ampermetre"],["Gerilim hangi aletle ölçülür?","Voltmetre"],["Kuvvet hangi aletle ölçülür?","Dinamometre"],["Açık hava basıncı neyle ölçülür?","Barometre"]
+  ],
+  biy:[
+    ["Hücrenin enerji santrali hangi organeldir?","Mitokondri"],["Bitkilerde fotosentez yapan organel nedir?","Kloroplast"],["Protein sentezi yapan organel nedir?","Ribozom"],["Hücre içi sindirim yapan organel nedir?","Lizozom"],["Salgı ve paketleme yapan organel nedir?","Golgi Aygıtı"],
+    ["Hücrenin yönetim merkezi nedir?","Çekirdek"],["DNA'da Adenin'in karşısına ne gelir?","Timin"],["DNA'da Guanin'in karşısına ne gelir?","Sitozin"],["İnsan vücut hücresinde kaç kromozom vardır?","46"],["İnsan üreme hücresinde kaç kromozom vardır?","23"],
+    ["İnsan kalbi kaç odacıklıdır?","4"],["Vücuda oksijen taşıyan kan hücresi nedir?","Alyuvar"],["Vücudu mikroplara karşı savunan hücre nedir?","Akyuvar"],["Kanın pıhtılaşmasını sağlayan yapı nedir?","Trombosit"],["En büyük iç organımız hangisidir?","Karaciğer"],
+    ["Vücudumuzdaki en büyük organ hangisidir?","Deri"],["Sinir sisteminin en küçük birimi nedir?","Nöron"],["Denge merkezi beynin neresidir?","Beyincik"],["Refleksleri yöneten merkez nedir?","Omurilik"],["Mitoz bölünme sonucu kaç hücre oluşur?","2"],
+    ["Mayoz bölünme sonucu kaç hücre oluşur?","4"],["Genel alıcı kan grubu hangisidir?","AB Rh+"],["Genel verici kan grubu hangisidir?","0 Rh-"],["Güneş ışığıyla sentezlenen vitamin nedir?","D Vitamini"],["Gece körlüğünü önleyen vitamin nedir?","A Vitamini"]
+  ],
+  fen:[
+    ["Güneş sistemindeki en büyük gezegen nedir?","Jüpiter"],["Güneş'e en yakın gezegen hangisidir?","Merkür"],["Halkalarıyla ünlü gezegen hangisidir?","Satürn"],["Kızıl Gezegen olarak bilinen gezegen nedir?","Mars"],["Dünya'nın tek doğal uydusu nedir?","Ay"],
+    ["Dünya kendi ekseni etrafında kaç saatte döner?","24 saat"],["Katının doğrudan gaza geçmesine ne denir?","Süblimleşme"],["Gazın doğrudan katıya geçmesine ne denir?","Kırağılaşma"],["Asitlerin pH değeri kaçtan küçüktür?","7"],["Bazların pH değeri kaçtan büyüktür?","7"],
+    ["Saf suyun pH değeri kaçtır?","7"],["Asitler turnusol kağıdını hangi renge çevirir?","Kırmızı"],["Bazlar turnusol kağıdını hangi renge çevirir?","Mavi"],["Ses şiddeti birimi nedir?","Desibel (dB)"],["Atmosferde en çok bulunan gaz nedir?","Azot (%78)"],
+    ["Atmosferde ikinci en çok bulunan gaz nedir?","Oksijen (%21)"],["Elektriği ileten maddelere ne denir?","İletken"],["Elektriği iletmeyen maddelere ne denir?","Yalıtkan"],["Sabit makara kuvvetten kazanç sağlar mı?","Hayır, yön değiştirir"],["Hareketli makara kaç kat kuvvet kazancı sağlar?","2 kat"]
+  ],
+  fel:[
+    ["'Düşünüyorum, öyleyse varım' sözü kime aittir?","Descartes"],["'Bildiğim tek şey hiçbir şey bilmediğimdir' sözü kime aittir?","Sokrates"],["'İnsan toplumsal bir hayvandır' sözü kime aittir?","Aristoteles"],["İdealar kuramının kurucusu kimdir?","Platon"],["'Varoluş özden önce gelir' sözü kime aittir?","Jean-Paul Sartre"],
+    ["'Aynı nehirde iki kez yıkanılmaz' sözü kime aittir?","Herakleitos"],["Su her şeyin ilk nedenidir diyen filozof kimdir?","Thales"],["Atomcu felsefenin antik öncüsü kimdir?","Demokritos"],["'Devlet' adlı eserin yazarı kimdir?","Platon"],["'Leviathan' adlı eserin yazarı kimdir?","Thomas Hobbes"],
+    ["'İnsan insanın kurdudur' sözü kime aittir?","Thomas Hobbes"],["'İnsan zihni boş bir levhadır (Tabula Rasa)' kime aittir?","John Locke"],["'Bilgi güçtür' sözü kime aittir?","Francis Bacon"],["'Etika' adlı eserin yazarı kimdir?","Spinoza"],["Diyalektik idealizmin kurucusu kimdir?","Hegel"],
+    ["'Böyle Buyurdu Zerdüşt' yazarı kimdir?","Nietzsche"],["'Varlık ve Zaman' yazarı kimdir?","Martin Heidegger"],["'Sisifos Söyleni' yazarı kimdir?","Albert Camus"],["'İkinci Cins' yazarı kimdir?","Simone de Beauvoir"],["Yanlışlanabilirlik ilkesini kim ortaya attı?","Karl Popper"],
+    ["'İnsan her şeyin ölçüsüdür' diyen sofist kimdir?","Protagoras"],["'Gölge etme başka ihsan istemem' diyen filozof kimdir?","Diyojen"],["İslam felsefesinde Muallim-i Sani kimdir?","Farabi"],["'El-Kanun fi't-Tıb' yazarı kimdir?","İbn-i Sina"],["'Mukaddime' adlı eserin yazarı kimdir?","İbn Haldun"]
+  ],
+  hay:[
+    ["Güneş hangi yönden doğar?","Doğu"],["Güneş hangi yönden batar?","Batı"],["Bir yılda kaç mevsim vardır?","4"],["Bir yılda kaç ay vardır?","12"],["Bir haftada kaç gün vardır?","7"],
+    ["Bir günde kaç saat vardır?","24"],["Yön bulmaya yarayan alet nedir?","Pusula"],["Kutup Yıldızı hangi yönü gösterir?","Kuzey"],["Kırmızı trafik ışığında ne yapılır?","Durulur"],["Yeşil trafik ışığında ne yapılır?","Geçilir"],
+    ["Dişlerimizi günde en az kaç kez fırçalamalıyız?","2"],["Deprem anında ne yapılmalıdır?","Çök-Kapan-Tutun"],["Kış mevsiminin ilk ayı hangisidir?","Aralık"],["İlkbaharın ilk ayı hangisidir?","Mart"],["Yaz mevsiminin ilk ayı hangisidir?","Haziran"],
+    ["Sonbaharın ilk ayı hangisidir?","Eylül"],["Geri dönüşüm kutusuna ne atılır?","Kağıt, plastik, cam"],["Sağlıklı büyümek için ne yapmalıyız?","Dengeli beslenmeliyiz"],["Ağaçların yosun tutan tarafı hangi yöndür?","Kuzey"],["Tasarruf yapmak ne demektir?","Kaynakları dikkatli kullanmak"]
+  ],
+  sos:[
+    ["Dünya üzerinde kaç kıta vardır?","7"],["Dünyanın en büyük okyanusu hangisidir?","Pasifik Okyanusu"],["Haritada mavi renk neyi gösterir?","Deniz ve gölleri"],["Haritada yeşil renk neyi gösterir?","Alçak ovaları"],["Haritada kahverengi neyi gösterir?","Yüksek dağları"],
+    ["Ekvator dünyayı hangi iki yarım küreye böler?","Kuzey ve Güney"],["Başlangıç meridyeni nereden geçer?","Greenwich (Londra)"],["Erozyon nedir?","Toprağın su ve rüzgarla aşınması"],["Heyelan nedir?","Toprak kayması"],["Çığ nedir?","Kar kütlesinin yuvarlanması"],
+    ["Üretim nedir?","Mal ve hizmet meydana getirme"],["Tüketim nedir?","Mal ve hizmetleri kullanma"],["Bütçe nedir?","Gelir ve gider planlaması"],["Demokrasi nedir?","Halkın kendi kendini yönetmesi"],["Anayasa nedir?","Devletin en temel yasası"],
+    ["Tarihte parayı ilk kim bulmuştur?","Lidyalılar"],["Yazıyı ilk kim icat etmiştir?","Sümerler"],["İpek Yolu hangi kıtaları bağlar?","Asya ve Avrupa"],["Kroki nedir?","Kuş bakışı kabataslak çizim"],["Ölçek nedir?","Haritadaki küçültme oranı"]
+  ]
+};
+
+const ING_DIYALOG=[
+  {s:"What time do you go to bed?",d:"At 10 PM.",y:["Yes, it is blue.","In the kitchen.","Three apples."]},
+  {s:"How old are you?",d:"I am twelve.",y:["At the school.","It is sunny.","Blue and red."]},
+  {s:"Where are you from?",d:"I am from Turkiye.",y:["Every morning.","Yes, I can.","Two books."]},
+  {s:"What is your favorite color?",d:"It is blue.",y:["At 8 o'clock.","On Monday.","Yes, please."]},
+  {s:"How is the weather today?",d:"It is sunny and warm.",y:["I have a cat.","In my bag.","At the library."]},
+  {s:"What do you do after school?",d:"I do my homework.",y:["It is a pencil.","Next to the park.","Yes, she is."]},
+  {s:"Can you swim?",d:"Yes, I can.",y:["In December.","At the hospital.","It is very big."]},
+  {s:"What is your mother's job?",d:"She is a teacher.",y:["Under the table.","At 7 AM.","Yes, they are."]},
+  {s:"How many brothers do you have?",d:"I have two brothers.",y:["In the garden.","It is raining.","On Sunday."]},
+  {s:"Where is the cat?",d:"Under the chair.",y:["I am hungry.","At half past six.","Yes, I do."]},
+  {s:"What day is it today?",d:"It is Friday.",y:["In the bottle.","Three pencils.","No, thank you."]},
+  {s:"Do you like apples?",d:"Yes, I love them.",y:["At the bus stop.","It is winter.","My name is Ali."]}
+];
+function dersSec(kod){
+  d.dersKod=kod;
+  modVeDersAc();
+}
+function modVeDersAc(){
+  let t=L(),kodlar=sinifDersleri(prof.kadIdx,prof.sinIdx);
+  if(!d.dersKod||!kodlar.includes(d.dersKod))d.dersKod=kodlar.at(0);
+  let renkler=new Array("#e74c3c","#2980b9","#27ae60","#f39c12","#8e44ad","#16a085","#d35400","#2c3e50","#00b894","#6c5ce7"),mRenk=new Array("#00b894","#0984e3","#e17055","#d63031");
+  modalAc(`<h3>${bayrakAl(prof.dil)} ${prof.isim}</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
+      ${t.modlar.map((m,i)=>`<button type="button" class="btn ${d.zorIdx===i?'secili':''}" style="background:${mRenk.at(i)};padding:7px;font-size:12px" onclick="zorSec(${i})">${m}</button>`).join("")}
+    </div>
+    <div class="kat-grid">
+      ${kodlar.map((kod,i)=>`<div class="kat-kare ${d.dersKod===kod?'secili':''}" style="background:${renkler.at(i%10)};padding:9px 4px;font-size:11px" onclick="dersSec('${kod}')">${t.dersAd[kod]||kod}</div>`).join("")}
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <button type="button" class="btn" style="background:#0984e3;flex:1" onclick="soloBasla()">${t.tek}</button>
+      <button type="button" class="btn" style="background:#e17055;flex:1" onclick="canliVsLobiAc()">${t.vs}</button>
+    </div>
+    <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px;padding:8px" onclick="modalKapat()">${t.iptal}</button>`);
+}
+
+soruUret=function(){
+  let t=L(),dil=T[prof.dil]?prof.dil:"tr",kod=d.dersKod,simge=(t.dersAd[kod]||"M").charAt(0).toUpperCase();
+  if(kod==="tar"||kod==="ink"){
+    let havuz=ULKE_TARIH[dil]||ULKE_TARIH.en,idx=Math.floor(Math.random()*havuz.length),deneme=0;
+    while(d.sorulanlar.has("ut_"+dil+"_"+idx)&&deneme<havuz.length*3){idx=Math.floor(Math.random()*havuz.length);deneme++;}
+    if(d.sorulanlar.size>=havuz.length-1){for(let k of d.sorulanlar)if(k.startsWith("ut_"))d.sorulanlar.delete(k);}
+    d.sorulanlar.add("ut_"+dil+"_"+idx);
+    let item=havuz.at(idx),siklar=new Array(item.at(1),item.at(2),item.at(3),item.at(4)).sort(()=>Math.random()-.5);
+    return {metin:item.at(0),cvp:item.at(1),simge,siklar};
+  }
+  if(kod==="edb"){
+    let idx=Math.floor(Math.random()*EDB_HAVUZ.length),deneme=0;
+    while(d.sorulanlar.has("edb_"+idx)&&deneme<180){idx=Math.floor(Math.random()*EDB_HAVUZ.length);deneme++;}
+    d.sorulanlar.add("edb_"+idx);
+    let cift=EDB_HAVUZ.at(idx),eser=cift.at(0),yazar=cift.at(1);
+    let set=new Set(new Array(yazar));
+    while(set.size<4){let r=EDB_HAVUZ.at(Math.floor(Math.random()*EDB_HAVUZ.length)).at(1);if(r!==yazar)set.add(r);}
+    let soruMetni=dil==="tr"?`"${eser}" eserinin yazarı kimdir?`:`"${eser}" — ${t.dersAd.edb}?`;
+    return {metin:soruMetni,cvp:yazar,simge,siklar:Array.from(set).sort(()=>Math.random()-.5)};
+  }
+  if(kod==="cog"){
+    if(Math.random()<0.55){
+      let idx=Math.floor(Math.random()*COG_GENEL.length),deneme=0;
+      while(d.sorulanlar.has("cogg_"+idx)&&deneme<30){idx=Math.floor(Math.random()*COG_GENEL.length);deneme++;}
+      d.sorulanlar.add("cogg_"+idx);
+      let item=COG_GENEL.at(idx)[dil]||COG_GENEL.at(idx).en;
+      let siklar=new Array(item.at(1),item.at(2),item.at(3),item.at(4)).sort(()=>Math.random()-.5);
+      return {metin:item.at(0),cvp:item.at(1),simge,siklar};
+    }
+  }
+  if(kod==="ing"){
+    let tip=Math.floor(Math.random()*3);
+    if(tip===0){
+      let idx=Math.floor(Math.random()*ING_DIYALOG.length),deneme=0;
+      while(d.sorulanlar.has("ingd_"+idx)&&deneme<40){idx=Math.floor(Math.random()*ING_DIYALOG.length);deneme++;}
+      d.sorulanlar.add("ingd_"+idx);
+      let q=ING_DIYALOG.at(idx),siklar=new Array(q.d,...q.y).sort(()=>Math.random()-.5);
+      return {metin:q.s,cvp:q.d,simge:"E",siklar};
+    }
+    let havuz=BANK.ing,idx=Math.floor(Math.random()*havuz.length),deneme=0;
+    while(d.sorulanlar.has("ingw_"+tip+"_"+idx)&&deneme<120){idx=Math.floor(Math.random()*havuz.length);deneme++;}
+    d.sorulanlar.add("ingw_"+tip+"_"+idx);
+    let cift=havuz.at(idx),yerelKelime=cev(cift.at(0)),ingKelime=cift.at(1);
+    if(tip===1){
+      let set=new Set(new Array(yerelKelime));
+      while(set.size<4){let r=cev(havuz.at(Math.floor(Math.random()*havuz.length)).at(0));if(r!==yerelKelime)set.add(r);}
+      return {metin:`"${ingKelime}" = ?`,cvp:yerelKelime,simge:"E",siklar:Array.from(set).sort(()=>Math.random()-.5)};
+    }else{
+      let set=new Set(new Array(ingKelime));
+      while(set.size<4){let r=havuz.at(Math.floor(Math.random()*havuz.length)).at(1);if(r!==ingKelime)set.add(r);}
+      return {metin:`"${yerelKelime}" = ?`,cvp:ingKelime,simge:"E",siklar:Array.from(set).sort(()=>Math.random()-.5)};
+    }
+  }
+  if(EK_HAVUZ[kod]){
+    let havuz=EK_HAVUZ[kod],idx=Math.floor(Math.random()*havuz.length),deneme=0;
+    while(d.sorulanlar.has("ek_"+kod+"_"+idx)&&deneme<havuz.length*3){idx=Math.floor(Math.random()*havuz.length);deneme++;}
+    d.sorulanlar.add("ek_"+kod+"_"+idx);
+    let cift=havuz.at(idx),soruMetni=cift.at(0),cvp=cift.at(1);
+    let set=new Set(new Array(cvp));
+    while(set.size<4){let r=havuz.at(Math.floor(Math.random()*havuz.length)).at(1);if(r!==cvp)set.add(r);}
+    return {metin:soruMetni,cvp,simge,siklar:Array.from(set).sort(()=>Math.random()-.5)};
+  }
+  if(COK_DILLI[kod]){
+    let havuz=COK_DILLI[kod],idx=Math.floor(Math.random()*havuz.length),deneme=0;
+    while(d.sorulanlar.has("cd_"+kod+"_"+idx)&&deneme<havuz.length*3){idx=Math.floor(Math.random()*havuz.length);deneme++;}
+    d.sorulanlar.add("cd_"+kod+"_"+idx);
+    let item=havuz.at(idx)[dil]||havuz.at(idx).tr;
+    let siklar=new Array(item.at(1),item.at(2),item.at(3),item.at(4)).sort(()=>Math.random()-.5);
+    return {metin:item.at(0),cvp:item.at(1),simge,siklar};
+  }
+  if(BANK[kod]){
+    let havuz=BANK[kod],idx=Math.floor(Math.random()*havuz.length),deneme=0;
+    while(d.sorulanlar.has(kod+"_"+idx)&&deneme<havuz.length*3){idx=Math.floor(Math.random()*havuz.length);deneme++;}
+    d.sorulanlar.add(kod+"_"+idx);
+    let cift=havuz.at(idx),soruHam=cev(cift.at(0)),cvp=cev(cift.at(1)),metin=soruHam;
+    if(kod==="cog")metin=`${t.baskentSoru} (${soruHam})?`;
+    else if(kod==="kim")metin=`${t.sembolSoru} ${soruHam}?`;
+    else if(kod==="tur")metin=`${t.zitSoru} "${soruHam}"?`;
+    let set=new Set(new Array(cvp));
+    while(set.size<4){let r=cev(havuz.at(Math.floor(Math.random()*havuz.length)).at(1));if(r!==cvp)set.add(r);}
+    return {metin,cvp,simge,siklar:Array.from(set).sort(()=>Math.random()-.5)};
+  }
+  let guc=(d.zorIdx+1)+prof.kadIdx+(d.svy-1),s1,s2,cvp,metin;
+  while(true){
+    if(guc<=2){s1=4+Math.floor(Math.random()*18);s2=3+Math.floor(Math.random()*16);if(Math.random()<.5){cvp=s1+s2;metin=s1+" + "+s2+" = ?";simge="+";}else{cvp=s1*s2;metin=s1+" x "+s2+" = ?";simge="x";}}
+    else if(guc<=4){let a=3+Math.floor(Math.random()*8),x=4+Math.floor(Math.random()*13),b=5+Math.floor(Math.random()*18);cvp=x;metin=a+"x + "+b+" = "+(a*x+b)+" ("+t.xBul+")";simge="X";}
+    else{s1=28+Math.floor(Math.random()*65);s2=24+Math.floor(Math.random()*75);cvp=s1*s2;metin=s1+" x "+s2+" ("+t.soruEk+")";simge="x";}
+    if(!d.sorulanlar.has(metin)){d.sorulanlar.add(metin);break;}
+  }
+  let set=new Set(new Array(String(cvp)));
+  while(set.size<4){let fark=(Math.floor(Math.random()*5)+1)*(Math.abs(cvp)>100?10:2);let aday=cvp+(Math.random()<.5?fark:-fark);if(aday!==cvp&&aday>=0)set.add(String(aday));}
+  return {metin,cvp:String(cvp),simge,siklar:Array.from(set).sort(()=>Math.random()-.5)};
+};
 
 </script>
 </body>
