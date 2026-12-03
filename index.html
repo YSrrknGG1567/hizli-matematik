@@ -1042,6 +1042,79 @@ setInterval(()=>{if(d.aktif&&!d.dur&&d.can>0){if(d.donma>0){d.donma-=0.05;docume
     ["¿Cuál es el tratado de paz escrito más antiguo de la historia?","Tratado de Qadesh","Tratado de Versalles","Carta Magna","Paz de Westfalia"]
   ]
 });
+const ING_DIYALOG=[
+  {s:"What time do you go to bed?",d:"At 10 PM.",y:["Yes, it is blue.","In the kitchen.","Three apples."]},
+  {s:"How old are you?",d:"I am twelve.",y:["At the school.","It is sunny.","Blue and red."]},
+  {s:"Where are you from?",d:"I am from Turkiye.",y:["Every morning.","Yes, I can.","Two books."]},
+  {s:"What is your favorite color?",d:"It is blue.",y:["At 8 o'clock.","On Monday.","Yes, please."]},
+  {s:"How is the weather today?",d:"It is sunny and warm.",y:["I have a cat.","In my bag.","At the library."]},
+  {s:"What do you do after school?",d:"I do my homework.",y:["It is a pencil.","Next to the park.","Yes, she is."]},
+  {s:"Can you swim?",d:"Yes, I can.",y:["In December.","At the hospital.","It is very big."]},
+  {s:"What is your mother's job?",d:"She is a teacher.",y:["Under the table.","At 7 AM.","Yes, they are."]},
+  {s:"How many brothers do you have?",d:"I have two brothers.",y:["In the garden.","It is raining.","On Sunday."]},
+  {s:"Where is the cat?",d:"Under the chair.",y:["I am hungry.","At half past six.","Yes, I do."]},
+  {s:"What day is it today?",d:"It is Friday.",y:["In the bottle.","Three pencils.","No, thank you."]},
+  {s:"Do you like apples?",d:"Yes, I love them.",y:["At the bus stop.","It is winter.","My name is Ali."]}
+];
+
+function dersSec(kod){
+  d.dersKod=kod;
+  modVeDersAc();
+}
+function modVeDersAc(){
+  let t=L(),kodlar=sinifDersleri(prof.kadIdx,prof.sinIdx);
+  if(!d.dersKod||!kodlar.includes(d.dersKod))d.dersKod=kodlar.at(0);
+  let renkler=new Array("#e74c3c","#2980b9","#27ae60","#f39c12","#8e44ad","#16a085","#d35400","#2c3e50","#00b894","#6c5ce7"),mRenk=new Array("#00b894","#0984e3","#e17055","#d63031");
+  modalAc(`<h3>${bayrakAl(prof.dil)} ${prof.isim}</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px">
+      ${t.modlar.map((m,i)=>`<button type="button" class="btn ${d.zorIdx===i?'secili':''}" style="background:${mRenk.at(i)};padding:7px;font-size:12px" onclick="zorSec(${i})">${m}</button>`).join("")}
+    </div>
+    <div class="kat-grid">
+      ${kodlar.map((kod,i)=>`<div class="kat-kare ${d.dersKod===kod?'secili':''}" style="background:${renkler.at(i%10)};padding:9px 4px;font-size:11px" onclick="dersSec('${kod}')">${t.dersAd[kod]||kod}</div>`).join("")}
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <button type="button" class="btn" style="background:#0984e3;flex:1" onclick="soloBasla()">${t.tek}</button>
+      <button type="button" class="btn" style="background:#e17055;flex:1" onclick="canliVsLobiAc()">${t.vs}</button>
+    </div>
+    <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px;padding:8px" onclick="modalKapat()">${t.iptal}</button>`);
+}
+
+const eskiSoruUret=soruUret;
+soruUret=function(){
+  let t=L(),dil=T[prof.dil]?prof.dil:"tr",kod=d.dersKod,simge=(t.dersAd[kod]||"M").charAt(0).toUpperCase();
+  if(kod==="tar"||kod==="ink"){
+    let havuz=ULKE_TARIH[dil]||ULKE_TARIH.en,idx=Math.floor(Math.random()*havuz.length),deneme=0;
+    while(d.sorulanlar.has("ut_"+dil+"_"+idx)&&deneme<havuz.length*3){idx=Math.floor(Math.random()*havuz.length);deneme++;}
+    if(d.sorulanlar.size>=havuz.length-1){for(let k of d.sorulanlar)if(k.startsWith("ut_"))d.sorulanlar.delete(k);}
+    d.sorulanlar.add("ut_"+dil+"_"+idx);
+    let item=havuz.at(idx),siklar=new Array(item.at(1),item.at(2),item.at(3),item.at(4)).sort(()=>Math.random()-.5);
+    return {metin:item.at(0),cvp:item.at(1),simge,siklar};
+  }
+  if(kod==="ing"){
+    let tip=Math.floor(Math.random()*3);
+    if(tip===0){
+      let idx=Math.floor(Math.random()*ING_DIYALOG.length),deneme=0;
+      while(d.sorulanlar.has("ingd_"+idx)&&deneme<40){idx=Math.floor(Math.random()*ING_DIYALOG.length);deneme++;}
+      d.sorulanlar.add("ingd_"+idx);
+      let q=ING_DIYALOG.at(idx),siklar=new Array(q.d,...q.y).sort(()=>Math.random()-.5);
+      return {metin:q.s,cvp:q.d,simge:"E",siklar};
+    }
+    let havuz=BANK.ing,idx=Math.floor(Math.random()*havuz.length),deneme=0;
+    while(d.sorulanlar.has("ingw_"+tip+"_"+idx)&&deneme<120){idx=Math.floor(Math.random()*havuz.length);deneme++;}
+    d.sorulanlar.add("ingw_"+tip+"_"+idx);
+    let cift=havuz.at(idx),yerelKelime=cev(cift.at(0)),ingKelime=cift.at(1);
+    if(tip===1){
+      let set=new Set(new Array(yerelKelime));
+      while(set.size<4){let r=cev(havuz.at(Math.floor(Math.random()*havuz.length)).at(0));if(r!==yerelKelime)set.add(r);}
+      return {metin:`"${ingKelime}" = ?`,cvp:yerelKelime,simge:"E",siklar:Array.from(set).sort(()=>Math.random()-.5)};
+    }else{
+      let set=new Set(new Array(ingKelime));
+      while(set.size<4){let r=havuz.at(Math.floor(Math.random()*havuz.length)).at(1);if(r!==ingKelime)set.add(r);}
+      return {metin:`"${yerelKelime}" = ?`,cvp:ingKelime,simge:"E",siklar:Array.from(set).sort(()=>Math.random()-.5)};
+    }
+  }
+  return eskiSoruUret();
+};
 
 </script>
 </body>
