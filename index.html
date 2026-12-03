@@ -1079,42 +1079,7 @@ function modVeDersAc(){
     <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px;padding:8px" onclick="modalKapat()">${t.iptal}</button>`);
 }
 
-const eskiSoruUret=soruUret;
-soruUret=function(){
-  let t=L(),dil=T[prof.dil]?prof.dil:"tr",kod=d.dersKod,simge=(t.dersAd[kod]||"M").charAt(0).toUpperCase();
-  if(kod==="tar"||kod==="ink"){
-    let havuz=ULKE_TARIH[dil]||ULKE_TARIH.en,idx=Math.floor(Math.random()*havuz.length),deneme=0;
-    while(d.sorulanlar.has("ut_"+dil+"_"+idx)&&deneme<havuz.length*3){idx=Math.floor(Math.random()*havuz.length);deneme++;}
-    if(d.sorulanlar.size>=havuz.length-1){for(let k of d.sorulanlar)if(k.startsWith("ut_"))d.sorulanlar.delete(k);}
-    d.sorulanlar.add("ut_"+dil+"_"+idx);
-    let item=havuz.at(idx),siklar=new Array(item.at(1),item.at(2),item.at(3),item.at(4)).sort(()=>Math.random()-.5);
-    return {metin:item.at(0),cvp:item.at(1),simge,siklar};
-  }
-  if(kod==="ing"){
-    let tip=Math.floor(Math.random()*3);
-    if(tip===0){
-      let idx=Math.floor(Math.random()*ING_DIYALOG.length),deneme=0;
-      while(d.sorulanlar.has("ingd_"+idx)&&deneme<40){idx=Math.floor(Math.random()*ING_DIYALOG.length);deneme++;}
-      d.sorulanlar.add("ingd_"+idx);
-      let q=ING_DIYALOG.at(idx),siklar=new Array(q.d,...q.y).sort(()=>Math.random()-.5);
-      return {metin:q.s,cvp:q.d,simge:"E",siklar};
-    }
-    let havuz=BANK.ing,idx=Math.floor(Math.random()*havuz.length),deneme=0;
-    while(d.sorulanlar.has("ingw_"+tip+"_"+idx)&&deneme<120){idx=Math.floor(Math.random()*havuz.length);deneme++;}
-    d.sorulanlar.add("ingw_"+tip+"_"+idx);
-    let cift=havuz.at(idx),yerelKelime=cev(cift.at(0)),ingKelime=cift.at(1);
-    if(tip===1){
-      let set=new Set(new Array(yerelKelime));
-      while(set.size<4){let r=cev(havuz.at(Math.floor(Math.random()*havuz.length)).at(0));if(r!==yerelKelime)set.add(r);}
-      return {metin:`"${ingKelime}" = ?`,cvp:yerelKelime,simge:"E",siklar:Array.from(set).sort(()=>Math.random()-.5)};
-    }else{
-      let set=new Set(new Array(ingKelime));
-      while(set.size<4){let r=havuz.at(Math.floor(Math.random()*havuz.length)).at(1);if(r!==ingKelime)set.add(r);}
-      return {metin:`"${yerelKelime}" = ?`,cvp:ingKelime,simge:"E",siklar:Array.from(set).sort(()=>Math.random()-.5)};
-    }
-  }
-  return eskiSoruUret();
-};
+
 const EDB_HAVUZ=[
   ["Suç ve Ceza","Dostoyevski"],["Savaş ve Barış","Tolstoy"],["Anna Karenina","Tolstoy"],["Karamazov Kardeşler","Dostoyevski"],["Budala","Dostoyevski"],
   ["Sefiller","Victor Hugo"],["Notre Dame'ın Kamburu","Victor Hugo"],["Don Kişot","Cervantes"],["Romeo ve Juliet","Shakespeare"],["Hamlet","Shakespeare"],
@@ -1217,7 +1182,7 @@ function modVeDersAc(){
     <button type="button" class="btn" style="background:#636e72;width:100%;margin-top:6px;padding:8px" onclick="modalKapat()">${t.iptal}</button>`);
 }
 
-soruUret=function(){
+function soruUret(){
   let t=L(),dil=T[prof.dil]?prof.dil:"tr",kod=d.dersKod,simge=(t.dersAd[kod]||"M").charAt(0).toUpperCase();
   if(kod==="tar"||kod==="ink"){
     let havuz=ULKE_TARIH[dil]||ULKE_TARIH.en,idx=Math.floor(Math.random()*havuz.length),deneme=0;
